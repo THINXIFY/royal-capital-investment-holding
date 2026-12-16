@@ -305,9 +305,22 @@ switch_to() {
   mv -T "$APP/current.new" "$APP/current"
   systemctl restart "$SERVICE" || true
   for _ in $(seq 30); do
-    if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" 2>/dev/null; then return 0; fi
+    if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/" 2>/dev/null; then align_port; return; fi
     sleep 1
   done
+  return 1
+}
+# The first version of this command used another port. Once the website
+# answers on the new one, Nginx follows; the other settings stay as they are.
+align_port() {
+  local old
+  is_live && ! grep -qF "proxy_pass http://127.0.0.1:$PORT;" "$VHOST" || return 0
+  old=$APP/backup/vhost-$(date -u +%Y%m%d-%H%M%S).conf
+  cp -p "$VHOST" "$old" && cmp -s "$VHOST" "$old" || die "The backup of the Nginx settings failed. They were not changed."
+  sed -i -E "s|proxy_pass http://127\.0\.0\.1:[0-9]+;|proxy_pass http://127.0.0.1:$PORT;|" "$VHOST"
+  if nginx -t 2>/dev/null; then systemctl reload nginx; sleep 2; return 0; fi
+  cat "$old" > "$VHOST"
+  echo "Nginx did not accept the new port."
   return 1
 }
 current() { readlink -e "$APP/current" 2>/dev/null || true; }
@@ -390,8 +403,7 @@ domain_files() {
     /^[ \t]*server_name[ \t]/ && index($0, d) { print f }' | sort -u
 }
 is_live() {
-  grep -F "proxy_pass http://127.0.0.1:$PORT;" "$VHOST" >/dev/null 2>&1 &&
-    domain_files | xargs -r readlink -f | grep -xF "$VHOST" >/dev/null
+  [ -e "$VHOST" ] && domain_files | xargs -r readlink -f | grep -xF "$VHOST" >/dev/null
 }
 # Fingerprint of everything else in Nginx; it has to be the same afterwards.
 other_sites() { # files to leave out
@@ -532,6 +544,7 @@ publish() {
   if is_live; then
     check_dns
     check_public || die "The public website does not answer correctly. See: sudo royal-capital status"
+    adopt
     say "The website is live: https://$DOMAIN"
     return 0
   fi
@@ -597,6 +610,21 @@ publish() {
   die "The publication did not pass the checks. The previous settings are active again."
 }
 
+# A website published by the first version of this command: corrects the
+# renewal and remembers the Nginx settings from before its publication.
+adopt() {
+  local cert renewal old backup
+  cert=$(find_certificate) || die "No valid certificate for exactly $DOMAIN and www.$DOMAIN was found."
+  renewal=/etc/letsencrypt/renewal/$(basename "$cert").conf
+  old=$APP/backup/renewal-$(date -u +%Y%m%d-%H%M%S).conf
+  (umask 077; cp "$renewal" "$old") && cmp -s "$renewal" "$old" || die "The backup of the renewal settings failed. Nothing was changed."
+  fix_renewal "$renewal" || { cat "$old" > "$renewal"; die "The test renewal failed. The renewal settings were not changed."; }
+  if [ ! -e "$STATE/published" ]; then
+    backup=$(find "$APP/backup" -name 'nginx-*.tar' | sort | head -1)
+    [ -z "$backup" ] || printf '%s\n%s\n' "$backup" "$(domain_files | head -1)" > "$STATE/published"
+  fi
+}
+
 unpublish() {
   local backup link
   [ -s "$STATE/published" ] || die "The website was not published with this command."
@@ -605,6 +633,8 @@ unpublish() {
   confirm OFFLINE "The domain returns to its earlier page." || die "Nothing was changed."
   restore "$backup" "$link"
   rm -f "$STATE/published"
+  certbot renew --cert-name "$DOMAIN" --dry-run --no-random-sleep-on-renew >/dev/null 2>&1 ||
+    echo "WARNING: the certificate renewal does not work with the earlier settings. Please check: sudo certbot renew --dry-run"
   say "The earlier Nginx settings are active again. The website stays private on this server."
 }
 
