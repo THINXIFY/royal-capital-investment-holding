@@ -17,11 +17,6 @@ export const company: CompanyConfig = companyConfigSchema.parse({
   displayName: "Royal Capital",
   shortName: "Royal Capital",
   industry: "Investment Holding",
-  brand: {
-    monogram: "RC",
-    wordmark: "Royal Capital",
-    descriptor: "Investment Holding",
-  },
   legal: {
     legalName: "Royal Capital Investment Holding AG",
     jurisdiction: "Switzerland",

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { SectionFx } from "@/components/animation/SectionFx";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -11,40 +13,6 @@ import { ENQUIRY_ATTR } from "@/lib/enquiry/schema";
 import { SectionIntro } from "./SectionIntro";
 
 const ID = homeSectionIds.corporate;
-
-/** Large serif monogram (first letter light, second antique-gold italic), from brand config. */
-function Monogram() {
-  const [first, second] = company.brand.monogram.split("");
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 44 40"
-      className="h-24 w-auto overflow-visible sm:h-32"
-    >
-      <text x="1" y="29" fontSize="27" className="fill-white font-serif">
-        {first}
-      </text>
-      <text
-        x="21.5"
-        y="33"
-        fontSize="25"
-        fontStyle="italic"
-        className="fill-gold font-serif"
-      >
-        {second}
-      </text>
-      <line
-        x1="2"
-        y1="37.5"
-        x2="42"
-        y2="37.5"
-        strokeWidth="0.4"
-        className="stroke-gold"
-        opacity="0.6"
-      />
-    </svg>
-  );
-}
 
 /**
  * HP-11 — annual-report style corporate register. Every value comes from the
@@ -61,11 +29,14 @@ export function CorporateInformation() {
       aria-labelledby={`${ID}-title`}
       className="overflow-hidden"
     >
-      {/* Oversized monogram watermark (generated content: decorative, outside the text tree). */}
-      <span
+      {/* Oversized crown watermark (decorative). */}
+      <Image
         aria-hidden="true"
-        data-mark={company.brand.monogram}
-        className="pointer-events-none absolute -right-[4vw] -bottom-[0.18em] font-serif text-[clamp(16rem,38vw,34rem)] leading-none text-white/[0.018] italic select-none before:content-[attr(data-mark)]"
+        src="/brand/crown.webp"
+        alt=""
+        width={720}
+        height={466}
+        className="pointer-events-none absolute -right-[5vw] -bottom-[4%] w-[clamp(18rem,42vw,40rem)] opacity-[0.025] brightness-0 invert select-none"
       />
       {/* Ledger detailing: fine vertical rules, fading toward the edges. */}
       <div
@@ -87,7 +58,14 @@ export function CorporateInformation() {
           />
           {/* Identity */}
           <div data-fx="reveal" className="py-10 lg:py-12 lg:pr-12">
-            <Monogram />
+            <Image
+              src="/brand/crown.webp"
+              alt=""
+              width={720}
+              height={466}
+              sizes="200px"
+              className="h-20 w-auto sm:h-24"
+            />
             <span aria-hidden="true" className="mt-8 block h-px w-12 bg-gold" />
             <p className="mt-6 font-serif text-h3 text-fg">{legalName}</p>
             <p className="mt-2 text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">

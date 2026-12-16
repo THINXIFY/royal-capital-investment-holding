@@ -70,7 +70,7 @@ export function Footer() {
         <nav aria-label="Footer" className="relative py-10 lg:py-12">
           <span
             aria-hidden="true"
-            data-wordmark={company.brand.wordmark.toUpperCase()}
+            data-wordmark={company.displayName.toUpperCase()}
             className="pointer-events-none absolute right-0 bottom-2 font-serif text-[clamp(1.75rem,8.4vw,7.25rem)] leading-[0.8] tracking-[0.06em] whitespace-nowrap text-gold/[0.07] select-none before:content-[attr(data-wordmark)]"
           />
           <div

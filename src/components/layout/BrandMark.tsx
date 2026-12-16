@@ -1,13 +1,27 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { company } from "@/config/company";
+import { legalName } from "@/config/company";
 import { routes } from "@/config/navigation";
 import { cn } from "@/lib/cn";
 
+/* Both files share one canvas, so they overlay exactly when the tone changes. */
+const versions = [
+  {
+    src: "/brand/logo-on-light.webp",
+    className: "opacity-(--logo-on-light)",
+  },
+  {
+    src: "/brand/logo-on-dark.webp",
+    className: "absolute inset-0 opacity-(--logo-on-dark)",
+  },
+];
+
 /**
- * Typographic identity (temporary until a final logo is supplied): a serif monogram (first letter in the tone's
- * foreground, second in antique gold) beside a tracked uppercase wordmark.
- * Colours follow the surrounding data-tone, so it works on dark and porcelain.
+ * Company logo linking to the homepage. The surrounding data-tone selects the
+ * version (--logo-on-light / --logo-on-dark in globals.css), so it crossfades
+ * together with the header. Motion (first reveal, light sweep on load and on
+ * hover) lives in globals.css under "Brand logo".
  */
 export function BrandMark({
   className,
@@ -16,56 +30,33 @@ export function BrandMark({
   className?: string;
   onNavigate?: () => void;
 }) {
-  const [first, second] = company.brand.monogram.split("");
-
   return (
     <Link
       href={routes.home}
       onClick={onNavigate}
       className={cn(
-        "group/brand inline-flex shrink-0 items-center gap-3 text-fg sm:gap-3.5",
+        "brand-logo relative inline-block h-[1.875rem] shrink-0 sm:h-9 2xl:h-10",
         className,
       )}
     >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 44 40"
-        className="h-8 w-auto overflow-visible sm:h-9 2xl:h-10"
-        focusable="false"
-      >
-        <text x="1" y="29" fontSize="27" className="fill-current font-serif">
-          {first}
-        </text>
-        <text
-          x="21.5"
-          y="33"
-          fontSize="25"
-          fontStyle="italic"
-          className="fill-accent-display font-serif"
-        >
-          {second}
-        </text>
-        <line
-          x1="2"
-          y1="37.5"
-          x2="42"
-          y2="37.5"
-          strokeWidth="0.75"
-          className="stroke-accent-display"
-          opacity="0.55"
+      {versions.map((v) => (
+        <Image
+          key={v.src}
+          src={v.src}
+          alt=""
+          width={1120}
+          height={153}
+          sizes="300px"
+          quality={88}
+          loading="eager"
+          className={cn(
+            "h-full w-auto max-w-none transition-opacity duration-300 motion-reduce:transition-none",
+            v.className,
+          )}
         />
-      </svg>
-      <span aria-hidden="true" className="h-7 w-px bg-current opacity-25" />
-      {/* Visible wordmark doubles as the accessible name. */}
-      <span className="flex flex-col leading-none">
-        <span className="font-sans text-[0.8125rem] font-semibold tracking-[0.18em] whitespace-nowrap uppercase sm:text-[0.9375rem]">
-          {company.brand.wordmark}
-        </span>{" "}
-        <span className="mt-1.5 font-sans text-[0.53125rem] font-medium tracking-[0.26em] whitespace-nowrap sm:text-[0.59375rem] sm:tracking-[0.3em] text-accent uppercase">
-          {company.brand.descriptor}
-        </span>
-        <span className="sr-only">, home</span>
-      </span>
+      ))}
+      <span aria-hidden="true" className="brand-logo-sheen" />
+      <span className="sr-only">{legalName}, home</span>
     </Link>
   );
 }

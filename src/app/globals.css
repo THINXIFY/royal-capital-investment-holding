@@ -40,6 +40,8 @@
 :root,
 [data-tone="light"],
 [data-tone="pearl"] {
+  --logo-on-light: 1;
+  --logo-on-dark: 0;
   --tone-surface: var(--color-white);
   --tone-fg: var(--color-navy);
   --tone-fg-muted: var(--color-slate);
@@ -68,6 +70,8 @@
 /* Porcelain: sticky header and mobile menu. Slate is 4.36:1 here, so muted
    text moves to slate-deep (5.30:1). */
 [data-tone="porcelain"] {
+  --logo-on-light: 1;
+  --logo-on-dark: 0;
   --tone-surface: var(--color-porcelain);
   --tone-fg: var(--color-navy);
   --tone-fg-muted: var(--color-slate-deep);
@@ -103,6 +107,8 @@
   --tone-line: var(--color-border-dark);
   --tone-line-strong: rgb(255 255 255 / 0.24);
   --tone-focus: var(--color-gold);
+  --logo-on-light: 0;
+  --logo-on-dark: 1;
 
   --btn-primary-bg: var(--color-gold);
   --btn-primary-fg: var(--color-obsidian);
@@ -505,4 +511,84 @@ html:not(.js) [data-needs-js] {
 /* The homepage hero holds (pins) on desktop; its spacer continues the field. */
 .pin-spacer:has(> #home-hero) {
   background-color: var(--color-obsidian);
+}
+
+/*
+ * Brand logo: unveils from the left on first load, then a soft light passes
+ * over it once; hover and keyboard focus repeat the light. The sheen is masked
+ * by the logo itself, so it never touches the background.
+ */
+.brand-logo-sheen {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-logo img {
+    animation: logo-unveil 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
+  }
+
+  .brand-logo-sheen {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    mask: url("/brand/logo-on-light.webp") 0 0 / 100% 100% no-repeat;
+  }
+
+  .brand-logo-sheen::before,
+  .brand-logo-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 38%;
+    background: linear-gradient(
+      105deg,
+      transparent 10%,
+      rgb(255 240 200 / 0.9) 50%,
+      transparent 90%
+    );
+    transform: translateX(-110%);
+  }
+
+  .brand-logo-sheen::before {
+    animation: logo-sheen 1.5s cubic-bezier(0.45, 0, 0.25, 1) 1.8s;
+  }
+
+  .brand-logo:hover .brand-logo-sheen::after,
+  .brand-logo:focus-visible .brand-logo-sheen::after {
+    transform: translateX(280%);
+    transition: transform 1.2s cubic-bezier(0.45, 0, 0.25, 1);
+  }
+}
+
+@keyframes logo-unveil {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes logo-sheen {
+  to {
+    transform: translateX(280%);
+  }
+}
+
+/*
+ * Crown cursor on everything clickable; the tip of its top diamond is the
+ * click point. Unlayered, so it replaces the cursor-pointer utility.
+ */
+:is(a[href], button, [role="button"], summary):not(
+  :disabled,
+  [aria-disabled="true"]
+) {
+  cursor:
+    url("/brand/cursor.png") 16 1,
+    pointer;
+  cursor:
+    image-set(url("/brand/cursor.png") 1x, url("/brand/cursor-2x.png") 2x) 16 1,
+    pointer;
 }

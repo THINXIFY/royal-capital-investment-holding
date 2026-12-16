@@ -5,14 +5,16 @@ const { legal } = company;
 
 /**
  * Organization structured data: confirmed registration facts only. Never add
- * capital figures, unconfirmed contact details or a logo that is not final.
+ * capital figures or unconfirmed contact details.
  */
 export const organizationJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Organization",
   name: company.displayName,
   legalName,
-  ...(site.url ? { url: site.url.origin } : {}),
+  ...(site.url
+    ? { url: site.url.origin, logo: `${site.url.origin}/brand/logo.png` }
+    : {}),
   ...(company.contact.email ? { email: company.contact.email } : {}),
   ...(legal.address
     ? {

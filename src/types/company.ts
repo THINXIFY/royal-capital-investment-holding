@@ -9,13 +9,6 @@ export const companyConfigSchema = z.object({
   displayName: z.string().min(1),
   shortName: z.string().min(1),
   industry: z.string().min(1),
-  /** Typographic identity used by the temporary wordmark. */
-  brand: z.object({
-    /** Two-letter serif monogram, rendered first letter light / second gold. */
-    monogram: z.string().length(2),
-    wordmark: z.string().min(1),
-    descriptor: z.string().min(1),
-  }),
   legal: z.object({
     legalName: z.string().min(1).nullable(),
     jurisdiction: z.string().min(1).nullable(),

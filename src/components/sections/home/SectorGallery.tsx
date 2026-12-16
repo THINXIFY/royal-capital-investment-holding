@@ -259,7 +259,7 @@ export function SectorGallery({
           pinned
             ? "snap-none"
             : dragging
-              ? "cursor-grabbing snap-none"
+              ? "cursor-grabbing snap-none [&_a]:cursor-grabbing!"
               : "snap-x snap-mandatory md:cursor-grab",
         )}
       >

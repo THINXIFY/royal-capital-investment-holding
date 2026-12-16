@@ -64,13 +64,16 @@ const signature = [
   company.legal.uid ? `UID ${company.legal.uid}` : null,
 ].filter((l): l is string => Boolean(l));
 
+/* Mail clients that block pictures show the styled company name instead. */
+const logo = `<img src="https://${company.domain}/brand/logo-email.png" width="280" alt="${esc(company.displayName)}" style="display:block;width:280px;max-width:100%;height:auto;border:0;font-family:${serif};font-size:20px;color:#ffffff;">`;
+
 function layout(preheader: string, title: string, rows: string) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>
 <body style="margin:0;padding:0;background:${c.porcelain};font-family:${sans};color:${c.navy};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.porcelain};"><tr><td align="center" style="padding:32px 12px;">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#ffffff;">
-<tr><td style="padding:26px 36px;background:${c.navy};border-top:3px solid ${c.gold};font-family:${serif};font-size:20px;color:#ffffff;">${esc(company.displayName)}</td></tr>
+<tr><td style="padding:26px 36px;background:${c.navy};border-top:3px solid ${c.gold};font-family:${serif};font-size:20px;color:#ffffff;">${logo}</td></tr>
 <tr><td style="padding:36px 36px 0;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:${c.goldDeep};">Private documents</td></tr>
 <tr><td style="padding:10px 36px 0;font-family:${serif};font-size:28px;line-height:34px;color:${c.navy};">${esc(title)}</td></tr>
 ${rows}
