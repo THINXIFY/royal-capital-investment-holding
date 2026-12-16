@@ -1,0 +1,508 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "lenis/dist/lenis.css";
+
+/*
+ * pin: desktop scroll-driven layouts (strategy journey). Applies only with
+ * JavaScript, a large viewport, a fine pointer and motion allowed; matches
+ * the GSAP pin condition, so CSS sizes the frame before ScrollTrigger measures.
+ */
+@custom-variant pin {
+  @media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :where(.js) & {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Tone-aware semantic colours.
+ * A surface sets data-tone ("light" | "pearl" | "navy" | "dark"); descendants
+ * use text-fg, text-fg-muted, text-accent, border-line, bg-surface and adapt
+ * automatically, so components never need a "dark mode" prop.
+ */
+@theme inline {
+  --font-serif:
+    var(--font-playfair), "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  --color-surface: var(--tone-surface);
+  --color-fg: var(--tone-fg);
+  --color-fg-muted: var(--tone-fg-muted);
+  --color-accent: var(--tone-accent);
+  --color-accent-display: var(--tone-accent-display);
+  --color-line: var(--tone-line);
+  --color-line-strong: var(--tone-line-strong);
+}
+
+:root,
+[data-tone="light"],
+[data-tone="pearl"] {
+  --tone-surface: var(--color-white);
+  --tone-fg: var(--color-navy);
+  --tone-fg-muted: var(--color-slate);
+  /* Small gold text on light must use the deep variant for contrast. */
+  --tone-accent: var(--color-gold-deep);
+  /* Large display text (≥ 24px) may use true antique gold (≥ 3:1). */
+  --tone-accent-display: var(--color-gold);
+  --tone-line: var(--color-border-light);
+  --tone-line-strong: rgb(9 27 51 / 0.28);
+  --tone-focus: var(--color-gold-deep);
+
+  --btn-primary-bg: var(--color-navy);
+  --btn-primary-fg: var(--color-white);
+  --btn-primary-hover-bg: var(--color-obsidian);
+  --btn-primary-hover-fg: var(--color-white);
+  --btn-outline-border: rgb(9 27 51 / 0.32);
+  --btn-outline-fg: var(--color-navy);
+  --btn-outline-hover-bg: var(--color-navy);
+  --btn-outline-hover-fg: var(--color-white);
+}
+
+[data-tone="pearl"] {
+  --tone-surface: var(--color-pearl);
+}
+
+/* Porcelain: sticky header and mobile menu. Slate is 4.36:1 here, so muted
+   text moves to slate-deep (5.30:1). */
+[data-tone="porcelain"] {
+  --tone-surface: var(--color-porcelain);
+  --tone-fg: var(--color-navy);
+  --tone-fg-muted: var(--color-slate-deep);
+  --tone-accent: var(--color-gold-deep);
+  /* Antique gold is 2.95:1 on porcelain; a 12% blend toward gold-deep (both
+     palette colours) lifts display text to ≥ 3:1 without a visible shift. */
+  --tone-accent-display: color-mix(
+    in srgb,
+    var(--color-gold) 88%,
+    var(--color-gold-deep)
+  );
+  --tone-line: rgb(9 27 51 / 0.1);
+  --tone-line-strong: rgb(9 27 51 / 0.28);
+  --tone-focus: var(--color-gold-deep);
+
+  --btn-primary-bg: var(--color-navy);
+  --btn-primary-fg: var(--color-white);
+  --btn-primary-hover-bg: var(--color-obsidian);
+  --btn-primary-hover-fg: var(--color-white);
+  --btn-outline-border: rgb(9 27 51 / 0.32);
+  --btn-outline-fg: var(--color-navy);
+  --btn-outline-hover-bg: var(--color-navy);
+  --btn-outline-hover-fg: var(--color-white);
+}
+
+[data-tone="navy"],
+[data-tone="dark"] {
+  --tone-surface: var(--color-navy);
+  --tone-fg: var(--color-white);
+  --tone-fg-muted: var(--color-text-on-dark);
+  --tone-accent: var(--color-gold);
+  --tone-accent-display: var(--color-gold);
+  --tone-line: var(--color-border-dark);
+  --tone-line-strong: rgb(255 255 255 / 0.24);
+  --tone-focus: var(--color-gold);
+
+  --btn-primary-bg: var(--color-gold);
+  --btn-primary-fg: var(--color-obsidian);
+  --btn-primary-hover-bg: var(--color-pearl);
+  --btn-primary-hover-fg: var(--color-navy);
+  --btn-outline-border: rgb(255 255 255 / 0.28);
+  --btn-outline-fg: var(--color-white);
+  --btn-outline-hover-bg: transparent;
+  --btn-outline-hover-fg: var(--color-gold);
+}
+
+[data-tone="dark"] {
+  --tone-surface: var(--color-obsidian);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────── */
+@layer base {
+  [data-tone] {
+    color: var(--tone-fg);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  [data-tone="navy"] ::selection,
+  [data-tone="dark"] ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-obsidian);
+  }
+
+  /* Visible, consistent keyboard focus. */
+  :focus-visible {
+    outline: 2px solid var(--tone-focus);
+    outline-offset: 3px;
+    border-radius: 0;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Anchor targets receive programmatic focus; never draw a ring around a whole section. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* ── Editorial heading emphasis ────────────────────────────────────── */
+@layer components {
+  .editorial-heading em {
+    font-style: italic;
+    color: var(--tone-accent-display);
+  }
+
+  /* H4 is below the WCAG "large text" threshold on light surfaces. */
+  .editorial-heading[data-size="h4"] em {
+    color: var(--tone-accent);
+  }
+}
+
+/* ── Global header: colour changes cross-fade with the sticky state ─── */
+@layer components {
+  .site-header,
+  .site-header * {
+    transition-property:
+      color, background-color, border-color, fill, stroke, opacity, transform;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-editorial);
+  }
+}
+
+/* ── Homepage hero atmosphere ──────────────────────────────────────── */
+@layer components {
+  /* Static fractal-noise grain (~1 KB SVG), barely perceptible. */
+  .hero-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* ── Scroll lock (mobile menu) ─────────────────────────────────────── */
+/* ── Thin scrollbar (6px): slate thumb, gold on hover ──────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-porcelain);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--color-slate);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Firefox has no pixel control: use its own thin scrollbar. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate) var(--color-porcelain);
+  }
+}
+
+html[data-scroll-locked] {
+  overflow: hidden;
+}
+
+html[data-scroll-locked] body {
+  padding-right: var(--scrollbar-compensation, 0px);
+}
+
+/* ── Reveal animation: pre-hidden only when JS + motion are available ─ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal="self"],
+  .js [data-reveal="stagger"] > * {
+    opacity: 0;
+  }
+
+  /*
+   * Homepage intro: hidden until the GSAP entrance runs. The failsafe makes
+   * everything visible after 2.5s even if the script never executes.
+   */
+  .js [data-hero-anim],
+  .js [data-page-hero],
+  .js [data-header-intro] {
+    opacity: 0;
+    animation: intro-failsafe 1ms linear 2.5s forwards;
+  }
+}
+
+/*
+ * Section scroll effects (SectionFx). Pre-hidden only with JS + motion; once
+ * GSAP owns an element it sets data-fx-ready, which disarms the failsafe that
+ * otherwise reveals everything after 4s (e.g. if the script never loads).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-fx="reveal"],
+  .js [data-fx="heading"],
+  .js [data-fx="frame"],
+  .js [data-fx="stagger"] > * {
+    opacity: 0;
+  }
+
+  .js [data-fx="rule"] {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .js [data-fx="image"] {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .js [data-fx]:not([data-fx-ready]),
+  .js [data-fx="stagger"]:not([data-fx-ready]) > * {
+    animation: fx-failsafe 1ms linear 4s forwards;
+  }
+}
+
+@keyframes fx-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+/* Strategy navigator auto-advance: one segment of progress per stage. */
+@keyframes stage-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Globe orbit rings: a very slow turn around the globe centre. */
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stage-progress-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Enquiry panel: the category header settles in when the category changes. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Philosophy marquee: each track holds two identical sets and slides by
+   half its width, so the loop is seamless. Pauses on hover; with reduced
+   motion the reset below stops it and the row scrolls by hand instead. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee var(--marquee-duration, 60s) linear infinite;
+  }
+  .marquee-track[data-reverse] {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+  }
+}
+
+/* Investments connections map: the active spoke and arcs carry a slow,
+   fine dash that drifts outward. Static under reduced motion. */
+@keyframes connection-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connection-flow {
+    stroke-dasharray: 10 4;
+    animation: connection-flow 1.6s linear infinite;
+  }
+}
+
+/* Strategy hero scroll cue: a short gold segment travels down a hairline. */
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue {
+    animation: scroll-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}
+
+/* Partners hero: fine architectural lines draw once on load. */
+@keyframes arch-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arch-lines path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: arch-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+  }
+  .arch-lines path:nth-child(2) {
+    animation-delay: 1.3s;
+  }
+  .arch-lines path:nth-child(3) {
+    animation-delay: 1.7s;
+  }
+}
+
+/* Private documents dialog: blinking caret in the next empty code box. */
+@keyframes code-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.code-caret {
+  animation: code-caret 1.1s steps(1) infinite;
+}
+
+/* Actions that only work with JavaScript. */
+html:not(.js) [data-needs-js] {
+  display: none;
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Reduced motion: neutralise CSS transitions/animations globally ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Homepage hero → /investments shared-element morph (HeroMorphMedia). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.hero-morph) {
+  animation-duration: 950ms;
+  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+}
+::view-transition-old(.hero-morph),
+::view-transition-new(.hero-morph) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 950ms;
+}
+::view-transition-image-pair(.hero-morph) {
+  animation: hero-morph-soften 950ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+@keyframes hero-morph-soften {
+  45% {
+    filter: blur(3px) brightness(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* The homepage hero holds (pins) on desktop; its spacer continues the field. */
+.pin-spacer:has(> #home-hero) {
+  background-color: var(--color-obsidian);
+}

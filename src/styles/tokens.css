@@ -1,0 +1,147 @@
+/*
+ * Royal Capital — design tokens
+ * Single source of truth for palette, typography, layout and motion.
+ * Documented in docs/DESIGN-SYSTEM.md. Change values here, never inline.
+ */
+
+@theme {
+  /* Reset Tailwind's default palette: only brand colours are available. */
+  --color-*: initial;
+
+  /* ── Brand palette: Midnight Navy & Antique Gold ─────────────────── */
+  --color-navy: #091b33;
+  --color-obsidian: #06070b;
+  --color-gold: #a18a50;
+  --color-porcelain: #eef1f6;
+  --color-pearl: #f8f9fd;
+  --color-slate: #68717e;
+  --color-silver: #d8dde5;
+  --color-white: #ffffff;
+
+  /* ── Accessibility support tones ─────────────────────────────────── */
+  /* Gold for small text on light surfaces (≥ 4.9:1 on white/pearl/porcelain). */
+  --color-gold-deep: #7a6638;
+  /* Muted text on porcelain panels (5.3:1); slate alone is 4.36:1 there. */
+  --color-slate-deep: #5b6470;
+  /* Form validation state only (6.9:1 on pearl). Never decorative. */
+  --color-error: #8f2d2d;
+
+  /* ── Fixed semantic tokens ───────────────────────────────────────── */
+  --color-text-primary: #091b33;
+  --color-text-secondary: #68717e;
+  --color-text-on-dark: #b5bec9;
+  --color-border-light: #d8dde5;
+  --color-border-dark: rgb(255 255 255 / 0.1);
+
+  /* ── Typography ──────────────────────────────────────────────────── */
+  /* Font families are bound to next/font variables in globals.css. */
+
+  /* Homepage hero only: 44px @375 · ~60px @768 · ~89px @1440 · 96px max. */
+  --text-hero: clamp(2.75rem, 1.6rem + 4.4vw, 6rem);
+  --text-hero--line-height: 1.07;
+  --text-hero--letter-spacing: -0.022em;
+
+  --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 5.25rem); /* 44 → 84px */
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-h1: clamp(2.375rem, 1.7rem + 2.9vw, 4.125rem); /* 38 → 66px */
+  --text-h1--line-height: 1.06;
+  --text-h1--letter-spacing: -0.018em;
+
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 3.125rem); /* 32 → 50px */
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.015em;
+
+  --text-h3: clamp(1.5rem, 1.25rem + 0.8vw, 2rem); /* 24 → 32px */
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-h4: clamp(1.25rem, 1.12rem + 0.45vw, 1.5rem); /* 20 → 24px */
+  --text-h4--line-height: 1.3;
+
+  --text-body-lg: clamp(1rem, 0.96rem + 0.18vw, 1.125rem); /* 16 → 18px */
+  --text-body-lg--line-height: 1.7;
+
+  --text-body: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem); /* 15 → 16px */
+  --text-body--line-height: 1.7;
+
+  --text-small: clamp(0.8125rem, 0.8rem + 0.06vw, 0.875rem); /* 13 → 14px */
+  --text-small--line-height: 1.6;
+
+  --text-micro: clamp(0.625rem, 0.61rem + 0.06vw, 0.6875rem); /* 10 → 11px */
+  --text-micro--line-height: 1.4;
+
+  --tracking-micro: 0.24em;
+  --tracking-button: 0.14em;
+
+  /* ── Radius: rectangular system ──────────────────────────────────── */
+  --radius-none: 0;
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+
+  /* ── Shadows: restrained ─────────────────────────────────────────── */
+  --shadow-hairline: 0 1px 0 0 rgb(9 27 51 / 0.06);
+  --shadow-soft:
+    0 1px 2px rgb(9 27 51 / 0.04), 0 8px 24px -12px rgb(9 27 51 / 0.12);
+
+  /* ── Motion ──────────────────────────────────────────────────────── */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 350ms;
+}
+
+:root {
+  /* Container widths (content width; gutters are added outside). */
+  --container-default: 1240px;
+  --container-wide: 1440px;
+  --container-narrow: 760px;
+
+  /* Horizontal gutter: 20 → 24 → 32 → 48 → 64px. */
+  --gutter: 1.25rem;
+
+  /* Vertical section rhythm: ~54px (375) · ~78px (768) · 120px (≥1440). */
+  --section-y: clamp(3.5rem, 2rem + 6vw, 7.5rem);
+
+  /* Fixed global header height: 64px mobile → 72px laptop (≥64rem) → 80px desktop (≥90rem). */
+  --header-h: 4rem;
+
+  /* Grid gaps. */
+  --grid-gap: 1.25rem;
+  --grid-gap-lg: 2rem;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2rem;
+    --grid-gap: 1.5rem;
+    --grid-gap-lg: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 3rem;
+    --grid-gap: 2rem;
+    --grid-gap-lg: 3rem;
+    --header-h: 4.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --gutter: 4rem;
+  }
+}
+
+@media (min-width: 90rem) {
+  :root {
+    --header-h: 5rem;
+  }
+}

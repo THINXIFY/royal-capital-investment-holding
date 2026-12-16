@@ -1,0 +1,38 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+
+# env
+.env*
+*.env
+!.env.example
+
+# private documents (confidential)
+/private/documents/*
+!/private/documents/README.md
+
+# database: document request log, admin sessions
+/.data/
+
+# logs and temporary test files
+*.log
+/tmp/
+/coverage/
+
+# internal: client source files, review screenshots, project notes
+/docs/archive/
+/docs/review/
+/docs/PROJECT-ROADMAP.md
+
+# misc
+.DS_Store
+*.pem
+*.key
+.htpasswd
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts

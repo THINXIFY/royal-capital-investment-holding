@@ -1,0 +1,27 @@
+[Unit]
+Description=Royal Capital website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+Group=@USER@
+WorkingDirectory=@APP@/current
+ExecStart=@APP@/node/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p @PORT@
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
+Environment=DOCUMENTS_DIR=@APP@/shared/documents ADMIN_DB_PATH=@APP@/shared/data/admin.db
+Restart=always
+RestartSec=3
+MemoryMax=1G
+# Logs: journalctl -u royal-capital
+SyslogIdentifier=royal-capital
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=@APP@/shared/data @APP@/releases
+
+[Install]
+WantedBy=multi-user.target

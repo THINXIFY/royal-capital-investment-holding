@@ -1,0 +1,1282 @@
+[
+  {
+    "path": "home/corporate-overview",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 29253479,
+    "source": "https://www.pexels.com/photo/modern-glass-office-building-facade-view-29253479/",
+    "position": "centre"
+  },
+  {
+    "path": "home/strategic-partnerships",
+    "width": 1920,
+    "height": 1200,
+    "pexelsId": 41500534,
+    "source": "https://www.pexels.com/photo/modern-conference-room-with-panoramic-windows-41500534/"
+  },
+  {
+    "path": "investments/real-estate",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 19248667,
+    "source": "https://www.pexels.com/photo/facade-of-a-modern-office-building-19248667/",
+    "position": "top",
+    "quality": 88
+  },
+  {
+    "path": "investments/energy-infrastructure",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 35741218,
+    "source": "https://www.pexels.com/photo/renewable-energy-wind-turbines-and-solar-panels-35741218/",
+    "position": "left",
+    "quality": 88
+  },
+  {
+    "path": "investments/oil-petroleum",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 87236,
+    "source": "https://www.pexels.com/photo/offshore-drilling-rig-on-body-of-water-87236/",
+    "position": "right",
+    "quality": 88
+  },
+  {
+    "path": "investments/metals-mine",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 2892618,
+    "source": "https://www.pexels.com/photo/mining-excavation-on-a-mountain-2892618/",
+    "position": "centre",
+    "quality": 88
+  },
+  {
+    "path": "investments/private-equity",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 33827323,
+    "source": "https://www.pexels.com/photo/modern-conference-room-with-minimalist-design-33827323/",
+    "position": "centre",
+    "quality": 88
+  },
+  {
+    "path": "investments/strategic-opportunities",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 34032673,
+    "source": "https://www.pexels.com/photo/iconic-skyscrapers-in-new-york-financial-district-34032673/",
+    "position": "centre",
+    "quality": 88
+  },
+  {
+    "path": "investments/technology-artificial-intelligence",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 5480781,
+    "source": "https://www.pexels.com/photo/server-racks-on-data-center-5480781/",
+    "position": "left",
+    "quality": 88
+  },
+  {
+    "path": "investments/healthcare-life-sciences",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 4031415,
+    "source": "https://www.pexels.com/photo/scientist-working-with-microscope-4031415/",
+    "position": "centre",
+    "quality": 88
+  },
+  {
+    "path": "investments/logistics-transportation",
+    "width": 1200,
+    "height": 1500,
+    "pexelsId": 25381526,
+    "source": "https://www.pexels.com/photo/containers-and-cranes-in-harbor-in-barcelona-25381526/",
+    "position": "centre",
+    "quality": 88
+  },
+  {
+    "path": "services/real-estate",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 35361412,
+    "source": "https://www.pexels.com/photo/modern-luxury-house-with-glass-windows-and-wooden-finish-35361412/"
+  },
+  {
+    "path": "services/wealth-management",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 36175674,
+    "source": "https://www.pexels.com/photo/elegant-modern-office-interior-with-art-36175674/"
+  },
+  {
+    "path": "services/asset-towers",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 31530239,
+    "source": "https://www.pexels.com/photo/twilight-skyline-of-frankfurt-s-financial-district-31530239/"
+  },
+  {
+    "path": "services/venture-marketing",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 5439478,
+    "source": "https://www.pexels.com/photo/colleagues-having-a-meeting-5439478/"
+  },
+  {
+    "path": "services/mergers-acquisitions",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 2976970,
+    "source": "https://www.pexels.com/photo/black-padded-leather-office-chairs-2976970/"
+  },
+  {
+    "path": "services/corporate-strategic-advisory",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 19841124,
+    "source": "https://www.pexels.com/photo/empty-conference-room-19841124/"
+  },
+  {
+    "path": "home/overview-detail",
+    "width": 700,
+    "height": 1000,
+    "pexelsId": 29467541,
+    "source": "https://www.pexels.com/photo/modern-skyscraper-facade-with-vertical-lines-29467541/"
+  },
+  {
+    "path": "home/overview-interior",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 29452545,
+    "source": "https://www.pexels.com/photo/minimalist-interior-concrete-staircase-with-metal-railings-29452545/",
+    "saturation": 0.78
+  },
+  {
+    "path": "home/values-panel",
+    "width": 700,
+    "height": 1100,
+    "pexelsId": 18891773,
+    "source": "https://www.pexels.com/photo/contemporary-concrete-staircase-with-wooden-elements-inside-the-museum-georg-schafer-in-schweinfurt-bavaria-germany-18891773/",
+    "saturation": 0.8
+  },
+  {
+    "path": "home/enquiry-inset",
+    "width": 1000,
+    "height": 560,
+    "pexelsId": 35877123,
+    "source": "https://www.pexels.com/photo/modern-architectural-facade-with-symmetrical-design-35877123/"
+  },
+  {
+    "path": "approach/stage-01",
+    "width": 600,
+    "height": 1000,
+    "pexelsId": 10514230,
+    "source": "https://www.pexels.com/photo/glass-skyscraper-in-evening-10514230/"
+  },
+  {
+    "path": "approach/stage-02",
+    "width": 600,
+    "height": 1000,
+    "pexelsId": 5898345,
+    "source": "https://www.pexels.com/photo/close-up-of-a-modern-building-facade-5898345/"
+  },
+  {
+    "path": "approach/stage-03",
+    "width": 600,
+    "height": 1000,
+    "pexelsId": 31379835,
+    "source": "https://www.pexels.com/photo/modern-office-building-facade-at-night-31379835/"
+  },
+  {
+    "path": "approach/stage-04",
+    "width": 600,
+    "height": 1000,
+    "pexelsId": 39031396,
+    "source": "https://www.pexels.com/photo/minimalist-concrete-staircase-with-shadows-39031396/"
+  },
+  {
+    "path": "approach/stage-05",
+    "width": 600,
+    "height": 1000,
+    "pexelsId": 14965664,
+    "source": "https://www.pexels.com/photo/silhouetted-modern-building-exterior-at-sunset-14965664/"
+  },
+  {
+    "path": "home/vision-architecture",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 7078276,
+    "source": "https://www.pexels.com/photo/glass-windows-on-modern-building-reflecting-sunlight-7078276/"
+  },
+  {
+    "path": "home/mission-interior",
+    "width": 1200,
+    "height": 820,
+    "pexelsId": 33898343,
+    "source": "https://www.pexels.com/photo/modern-office-interior-with-wooden-panel-design-33898343/"
+  },
+  {
+    "path": "regions/europe",
+    "width": 800,
+    "height": 560,
+    "pexelsId": 19083573,
+    "source": "https://www.pexels.com/photo/cityscape-of-frankfurt-in-autumn-19083573/",
+    "position": "top"
+  },
+  {
+    "path": "regions/north-america",
+    "width": 800,
+    "height": 560,
+    "pexelsId": 27365472,
+    "source": "https://www.pexels.com/photo/a-city-skyline-with-buildings-and-trees-in-the-foreground-27365472/"
+  },
+  {
+    "path": "regions/asia-pacific",
+    "width": 800,
+    "height": 560,
+    "pexelsId": 11777915,
+    "source": "https://www.pexels.com/photo/aerial-view-of-city-buildings-in-singapore-11777915/"
+  },
+  {
+    "path": "regions/middle-east",
+    "width": 800,
+    "height": 560,
+    "pexelsId": 35253081,
+    "source": "https://www.pexels.com/photo/dubai-skyline-view-with-modern-architecture-35253081/"
+  },
+  {
+    "path": "regions/africa",
+    "width": 800,
+    "height": 560,
+    "pexelsId": 29069344,
+    "source": "https://www.pexels.com/photo/skyline-view-of-nairobi-cityscape-at-daytime-29069344/"
+  },
+  {
+    "path": "about/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 11739255,
+    "source": "https://www.pexels.com/photo/white-sky-over-a-building-11739255/",
+    "position": "left",
+    "tint": 0.2,
+    "brightness": 0.82,
+    "quality": 84
+  },
+  {
+    "path": "about/identity-tower",
+    "width": 1000,
+    "height": 1500,
+    "pexelsId": 4837699,
+    "source": "https://www.pexels.com/photo/modern-white-curvy-building-in-sunny-weather-4837699/",
+    "tint": 0.24,
+    "brightness": 0.9,
+    "quality": 84
+  },
+  {
+    "path": "about/identity-glass",
+    "width": 800,
+    "height": 600,
+    "pexelsId": 31375721,
+    "source": "https://www.pexels.com/photo/modern-architectural-glass-facade-with-reflections-31375721/",
+    "quality": 84
+  },
+  {
+    "path": "about/identity-interior",
+    "width": 800,
+    "height": 1000,
+    "pexelsId": 32674962,
+    "source": "https://www.pexels.com/photo/modern-lobby-with-wooden-interior-and-large-windows-32674962/",
+    "quality": 84
+  },
+  {
+    "path": "about/vision",
+    "width": 1400,
+    "height": 900,
+    "pexelsId": 39665876,
+    "source": "https://www.pexels.com/photo/modern-architectural-building-facade-close-up-39665876/",
+    "quality": 84
+  },
+  {
+    "path": "about/mission",
+    "width": 1400,
+    "height": 900,
+    "pexelsId": 36684789,
+    "source": "https://www.pexels.com/photo/elegant-modern-office-atrium-interior-design-36684789/",
+    "quality": 84
+  },
+  {
+    "path": "about/principle-01",
+    "width": 1920,
+    "height": 1080,
+    "pexelsId": 40002490,
+    "source": "https://www.pexels.com/photo/abstract-spiral-staircase-in-black-and-white-40002490/",
+    "quality": 84
+  },
+  {
+    "path": "about/principle-02",
+    "width": 1920,
+    "height": 1080,
+    "pexelsId": 32437560,
+    "source": "https://www.pexels.com/photo/modern-glass-facade-of-office-building-32437560/",
+    "quality": 84
+  },
+  {
+    "path": "about/principle-03",
+    "width": 1920,
+    "height": 1080,
+    "pexelsId": 13111771,
+    "source": "https://www.pexels.com/photo/residential-building-with-plant-covered-balconies-13111771/",
+    "quality": 84
+  },
+  {
+    "path": "about/principle-04",
+    "width": 1920,
+    "height": 1080,
+    "pexelsId": 6564853,
+    "source": "https://www.pexels.com/photo/suspension-bridge-at-dusk-6564853/",
+    "quality": 84
+  },
+  {
+    "path": "about/governance-01",
+    "width": 640,
+    "height": 480,
+    "pexelsId": 30268251,
+    "source": "https://www.pexels.com/photo/businessman-signing-documents-in-office-setting-30268251/",
+    "quality": 84
+  },
+  {
+    "path": "about/governance-02",
+    "width": 640,
+    "height": 480,
+    "pexelsId": 35067198,
+    "source": "https://www.pexels.com/photo/abstract-architectural-glass-reflection-35067198/",
+    "quality": 84
+  },
+  {
+    "path": "about/governance-03",
+    "width": 640,
+    "height": 480,
+    "pexelsId": 5869295,
+    "source": "https://www.pexels.com/photo/table-and-chairs-in-a-conference-room-5869295/",
+    "quality": 84
+  },
+  {
+    "path": "about/governance-04",
+    "width": 640,
+    "height": 480,
+    "pexelsId": 32613903,
+    "source": "https://www.pexels.com/photo/reflections-on-modern-glass-architecture-32613903/",
+    "quality": 84
+  },
+  {
+    "path": "about/governance-05",
+    "width": 640,
+    "height": 480,
+    "pexelsId": 261679,
+    "source": "https://www.pexels.com/photo/black-pen-placed-on-white-paper-261679/",
+    "quality": 84
+  },
+  {
+    "path": "about/perspective-01",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 10031804,
+    "source": "https://www.pexels.com/photo/interior-of-factory-10031804/",
+    "quality": 84
+  },
+  {
+    "path": "about/perspective-02",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 16544054,
+    "source": "https://www.pexels.com/photo/close-up-of-modern-robotic-mechanism-16544054/",
+    "position": "right",
+    "quality": 84
+  },
+  {
+    "path": "about/perspective-03",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 40963036,
+    "source": "https://www.pexels.com/photo/modern-airport-terminal-with-geometric-architecture-40963036/",
+    "quality": 84
+  },
+  {
+    "path": "about/perspective-04",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 22725910,
+    "source": "https://www.pexels.com/photo/interior-of-a-modern-office-lobby-22725910/",
+    "quality": 84
+  },
+  {
+    "path": "about/closing",
+    "width": 2400,
+    "height": 800,
+    "pexelsId": 36505874,
+    "source": "https://www.pexels.com/photo/modern-architectural-bridge-over-tranquil-water-36505874/",
+    "quality": 84
+  },
+  {
+    "path": "invest/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 38363596,
+    "source": "https://www.pexels.com/photo/london-financial-district-skyline-at-dusk-38363596/",
+    "tint": 0.18,
+    "quality": 84
+  },
+  {
+    "path": "invest/mosaic-architecture",
+    "width": 1000,
+    "height": 1500,
+    "pexelsId": 30196294,
+    "source": "https://www.pexels.com/photo/skyward-view-of-modern-glass-skyscrapers-30196294/",
+    "quality": 84
+  },
+  {
+    "path": "invest/mosaic-industry",
+    "width": 800,
+    "height": 600,
+    "pexelsId": 36397942,
+    "source": "https://www.pexels.com/photo/industrial-steel-factory-interior-with-machinery-36397942/",
+    "quality": 84
+  },
+  {
+    "path": "invest/mosaic-infrastructure",
+    "width": 800,
+    "height": 1000,
+    "pexelsId": 35105466,
+    "source": "https://www.pexels.com/photo/aerial-view-of-solar-panels-and-wind-turbines-at-sunrise-35105466/",
+    "quality": 84
+  },
+  {
+    "path": "invest/criteria-01",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 5468003,
+    "source": "https://www.pexels.com/photo/an-aerial-shot-of-a-cargo-shipping-port-5468003/",
+    "quality": 84
+  },
+  {
+    "path": "invest/criteria-02",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 31486643,
+    "source": "https://www.pexels.com/photo/aerial-view-of-highway-interchange-at-night-31486643/",
+    "quality": 84
+  },
+  {
+    "path": "invest/criteria-03",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 19778000,
+    "source": "https://www.pexels.com/photo/low-angle-view-of-a-tall-glass-skyscraper-19778000/",
+    "quality": 84
+  },
+  {
+    "path": "invest/criteria-04",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 3102321,
+    "source": "https://www.pexels.com/photo/city-building-under-looming-dark-cloud-formation-3102321/",
+    "quality": 84
+  },
+  {
+    "path": "invest/criteria-05",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 34637957,
+    "source": "https://www.pexels.com/photo/high-rise-construction-site-with-tower-crane-34637957/",
+    "quality": 84
+  },
+  {
+    "path": "invest/international",
+    "width": 2400,
+    "height": 1100,
+    "pexelsId": 37592730,
+    "source": "https://www.pexels.com/photo/skyline-view-of-shanghai-financial-district-37592730/",
+    "quality": 84
+  },
+  {
+    "path": "invest/closing",
+    "width": 2400,
+    "height": 800,
+    "pexelsId": 40947556,
+    "source": "https://www.pexels.com/photo/boston-skyline-at-blue-hour-with-illuminated-buildings-40947556/",
+    "quality": 84
+  },
+  {
+    "path": "sectors/real-estate/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 19128680,
+    "source": "https://www.pexels.com/photo/glass-facades-of-neo-futuristic-skyscrapers-19128680/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/real-estate/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 17881785,
+    "source": "https://www.pexels.com/photo/sunlight-reflecting-in-office-building-facade-17881785/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/real-estate/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 14137363,
+    "source": "https://www.pexels.com/photo/modern-apartment-building-with-balconies-14137363/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/real-estate/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 30353894,
+    "source": "https://www.pexels.com/photo/aerial-view-of-urban-residential-complex-30353894/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/real-estate/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 6044810,
+    "source": "https://www.pexels.com/photo/spacious-apartment-in-loft-style-during-renovation-process-6044810/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/energy-infrastructure/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 35105888,
+    "source": "https://www.pexels.com/photo/scenic-wind-farm-at-sunset-with-wind-turbines-35105888/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/energy-infrastructure/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 38523405,
+    "source": "https://www.pexels.com/photo/stunning-sunset-over-offshore-wind-turbines-38523405/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/energy-infrastructure/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 236089,
+    "source": "https://www.pexels.com/photo/gray-and-black-power-transmission-station-236089/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/energy-infrastructure/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 28912010,
+    "source": "https://www.pexels.com/photo/high-voltage-power-lines-at-sunset-28912010/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/energy-infrastructure/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 19774993,
+    "source": "https://www.pexels.com/photo/dam-on-river-itaipu-dam-parana-paraguay-19774993/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/oil-petroleum/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 10407692,
+    "source": "https://www.pexels.com/photo/aerial-view-of-an-oil-refinery-at-sunset-10407692/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/oil-petroleum/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 255552,
+    "source": "https://www.pexels.com/photo/gray-oil-mine-255552/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/oil-petroleum/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 10407689,
+    "source": "https://www.pexels.com/photo/oil-refinery-at-night-10407689/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/oil-petroleum/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 24244233,
+    "source": "https://www.pexels.com/photo/silos-near-cargo-train-cars-24244233/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/oil-petroleum/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 38601974,
+    "source": "https://www.pexels.com/photo/industrial-oil-storage-tanks-by-a-tranquil-lake-38601974/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/precious-metals/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 36236254,
+    "source": "https://www.pexels.com/photo/aerial-view-of-industrial-open-pit-mining-site-36236254/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/precious-metals/custody",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 19882101,
+    "source": "https://www.pexels.com/photo/steel-heavy-doors-of-vault-19882101/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/precious-metals/markets",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 32114327,
+    "source": "https://www.pexels.com/photo/classic-architecture-of-neoclassical-building-32114327/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/precious-metals/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 5505961,
+    "source": "https://www.pexels.com/photo/strip-mining-excavator-5505961/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/precious-metals/industry",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 34924858,
+    "source": "https://www.pexels.com/photo/close-up-of-electronic-circuit-board-with-components-34924858/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/private-equity/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 35856472,
+    "source": "https://www.pexels.com/photo/modern-office-interior-with-city-view-and-conference-setup-35856472/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/private-equity/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 18293962,
+    "source": "https://www.pexels.com/photo/people-working-in-factory-18293962/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/private-equity/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 36631701,
+    "source": "https://www.pexels.com/photo/modern-open-office-space-with-workspace-cubicles-36631701/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/private-equity/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 4756490,
+    "source": "https://www.pexels.com/photo/interior-of-a-building-during-renovations-4756490/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/private-equity/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 6949494,
+    "source": "https://www.pexels.com/photo/businesspeople-at-conference-in-boardroom-6949494/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/strategic-opportunities/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 10549886,
+    "source": "https://www.pexels.com/photo/panorama-of-city-skyline-in-dubai-emirates-10549886/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/strategic-opportunities/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 35074089,
+    "source": "https://www.pexels.com/photo/modern-office-with-panoramic-city-skyline-view-35074089/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/strategic-opportunities/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 35624822,
+    "source": "https://www.pexels.com/photo/offshore-oil-rig-and-container-ship-at-sea-35624822/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/strategic-opportunities/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 7688330,
+    "source": "https://www.pexels.com/photo/overhead-shot-of-people-in-a-meeting-7688330/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/technology-artificial-intelligence/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 4508751,
+    "source": "https://www.pexels.com/photo/server-racks-on-data-center-4508751/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/technology-artificial-intelligence/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 18471531,
+    "source": "https://www.pexels.com/photo/a-laboratory-with-many-desks-and-computers-18471531/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/technology-artificial-intelligence/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 5326748,
+    "source": "https://www.pexels.com/photo/patch-cables-plugged-in-patch-panel-5326748/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/technology-artificial-intelligence/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 36706460,
+    "source": "https://www.pexels.com/photo/developer-working-on-code-in-a-modern-office-36706460/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/technology-artificial-intelligence/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 34207359,
+    "source": "https://www.pexels.com/photo/industrial-robot-arm-in-a-manufacturing-facility-34207359/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/healthcare-life-sciences/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 9574569,
+    "source": "https://www.pexels.com/photo/equipment-inside-a-laboratory-9574569/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/healthcare-life-sciences/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 29948395,
+    "source": "https://www.pexels.com/photo/modern-hospital-corridor-in-ankara-turkiye-29948395/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/healthcare-life-sciences/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 8940511,
+    "source": "https://www.pexels.com/photo/close-up-of-a-laboratory-worker-using-a-pipette-and-a-test-tube-8940511/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/healthcare-life-sciences/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 37650270,
+    "source": "https://www.pexels.com/photo/pharmaceutical-production-line-in-action-37650270/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/healthcare-life-sciences/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 7089017,
+    "source": "https://www.pexels.com/photo/technology-hospital-medicine-indoors-7089017/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/logistics-transportation/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 12530455,
+    "source": "https://www.pexels.com/photo/fully-loaded-cargo-ship-on-a-sea-12530455/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/logistics-transportation/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 2800121,
+    "source": "https://www.pexels.com/photo/aerial-photography-of-trucks-parked-2800121/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/logistics-transportation/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 4483608,
+    "source": "https://www.pexels.com/photo/shelves-on-a-warehouse-4483608/",
+    "quality": 82
+  },
+  {
+    "path": "sectors/logistics-transportation/focus-3",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 16325212,
+    "source": "https://www.pexels.com/photo/trucks-and-cars-on-a-highway-16325212/",
+    "quality": 82
+  },
+  {
+    "path": "services/page/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 3801167,
+    "source": "https://www.pexels.com/photo/stylish-interior-of-modern-office-with-glass-walls-3801167/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/connect-capital",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 33175667,
+    "source": "https://www.pexels.com/photo/financial-analysis-with-calculator-and-report-33175667/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/connect-assets",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 34287513,
+    "source": "https://www.pexels.com/photo/modern-curved-glass-building-at-dusk-in-copenhagen-34287513/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/connect-strategy",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 17460303,
+    "source": "https://www.pexels.com/photo/a-modern-interior-with-a-wall-of-windows-with-the-view-of-the-city-17460303/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/stage-01",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 7534805,
+    "source": "https://www.pexels.com/photo/man-hand-smartphone-dark-7534805/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/stage-02",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 6801648,
+    "source": "https://www.pexels.com/photo/magnifying-glass-on-top-of-document-6801648/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/stage-03",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 14840820,
+    "source": "https://www.pexels.com/photo/empty-space-on-a-high-floor-in-a-skyscraper-14840820/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/stage-04",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 7691720,
+    "source": "https://www.pexels.com/photo/people-hands-around-charts-on-table-7691720/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/stage-05",
+    "width": 1400,
+    "height": 1000,
+    "pexelsId": 19818119,
+    "source": "https://www.pexels.com/photo/modern-office-buildings-at-dusk-19818119/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/relationships",
+    "width": 2400,
+    "height": 1100,
+    "pexelsId": 33944301,
+    "source": "https://www.pexels.com/photo/modern-minimalist-lounge-interior-with-large-windows-33944301/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/closing",
+    "width": 2400,
+    "height": 800,
+    "pexelsId": 31379838,
+    "source": "https://www.pexels.com/photo/night-office-building-exterior-in-london-31379838/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/expertise-portrait",
+    "width": 1000,
+    "height": 1400,
+    "pexelsId": 8369219,
+    "source": "https://www.pexels.com/photo/a-man-in-gray-suit-reading-documents-8369219/",
+    "quality": 84
+  },
+  {
+    "path": "services/page/expertise-analysis",
+    "width": 900,
+    "height": 700,
+    "pexelsId": 7698796,
+    "source": "https://www.pexels.com/photo/top-view-of-people-writing-on-papers-7698796/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/real-estate/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 7078021,
+    "source": "https://www.pexels.com/photo/modern-business-center-facade-in-city-in-daytime-7078021/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/real-estate/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 8469982,
+    "source": "https://www.pexels.com/photo/hand-pointing-at-room-on-house-plan-8469982/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/wealth-management/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 40501976,
+    "source": "https://www.pexels.com/photo/cozy-library-nook-with-leather-armchair-40501976/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/wealth-management/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 38041135,
+    "source": "https://www.pexels.com/photo/minimalist-open-notebook-and-pen-on-sunlit-desk-38041135/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/asset-management/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 40009147,
+    "source": "https://www.pexels.com/photo/modern-office-building-with-glass-facade-in-frankfurt-40009147/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/venture-marketing/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 28715052,
+    "source": "https://www.pexels.com/photo/modern-open-space-office-with-large-windows-28715052/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/venture-marketing/focus-1",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 6592369,
+    "source": "https://www.pexels.com/photo/sticky-notes-on-the-glass-panel-6592369/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/venture-marketing/focus-2",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 34147402,
+    "source": "https://www.pexels.com/photo/minimalist-workspace-with-laptop-and-notebook-34147402/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/mergers-acquisitions/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 22718136,
+    "source": "https://www.pexels.com/photo/empty-conference-room-with-a-table-and-chairs-22718136/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/corporate-strategic-advisory/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 39544779,
+    "source": "https://www.pexels.com/photo/tower-reflection-on-glass-building-in-frankfurt-39544779/",
+    "quality": 84
+  },
+  {
+    "path": "services/detail/corporate-strategic-advisory/focus-4",
+    "width": 1200,
+    "height": 900,
+    "pexelsId": 4412921,
+    "source": "https://www.pexels.com/photo/spacious-workplace-with-indoor-plants-4412921/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 442580,
+    "source": "https://www.pexels.com/photo/white-concrete-buildings-442580/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/perspective",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 33196899,
+    "source": "https://www.pexels.com/photo/modern-building-atrium-with-skylight-33196899/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/perspective-inset",
+    "width": 700,
+    "height": 700,
+    "pexelsId": 12977021,
+    "source": "https://www.pexels.com/photo/geometric-pattern-of-a-building-12977021/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/ch01",
+    "width": 1100,
+    "height": 1400,
+    "pexelsId": 31530239,
+    "source": "https://www.pexels.com/photo/twilight-skyline-of-frankfurt-s-financial-district-31530239/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/ch02",
+    "width": 1600,
+    "height": 1100,
+    "pexelsId": 38825646,
+    "source": "https://www.pexels.com/photo/modern-atrium-with-geometric-ceiling-design-38825646/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/ch02-inset",
+    "width": 700,
+    "height": 700,
+    "pexelsId": 2081169,
+    "source": "https://www.pexels.com/photo/concrete-building-interior-in-closeup-photo-2081169/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/ch03",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 19336060,
+    "source": "https://www.pexels.com/photo/skyline-of-frankfurt-am-main-at-night-germany-19336060/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/ch04",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 32335462,
+    "source": "https://www.pexels.com/photo/modern-skyscraper-facade-with-geometric-patterns-32335462/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/ch04-inset",
+    "width": 900,
+    "height": 700,
+    "pexelsId": 8474274,
+    "source": "https://www.pexels.com/photo/concrete-building-with-glass-panels-on-ceiling-8474274/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/ch05",
+    "width": 2400,
+    "height": 1100,
+    "pexelsId": 14777648,
+    "source": "https://www.pexels.com/photo/hong-kong-zhuhai-macao-bridge-14777648/",
+    "quality": 84
+  },
+  {
+    "path": "strategy/closing",
+    "width": 2400,
+    "height": 800,
+    "pexelsId": 31710869,
+    "source": "https://www.pexels.com/photo/modern-skyscrapers-reflecting-sunset-in-paris-31710869/",
+    "quality": 84
+  },
+  {
+    "path": "team/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 5511103,
+    "source": "https://www.pexels.com/photo/reception-area-of-a-modern-business-office-5511103/",
+    "quality": 84
+  },
+  {
+    "path": "partners/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 32776112,
+    "source": "https://www.pexels.com/photo/panoramic-view-of-paris-la-defense-skyline-32776112/",
+    "quality": 84
+  },
+  {
+    "path": "partners/ch01",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 10637293,
+    "source": "https://www.pexels.com/photo/low-angle-shot-of-skybridge-between-two-buildings-10637293/",
+    "quality": 84
+  },
+  {
+    "path": "partners/ch01-detail",
+    "width": 700,
+    "height": 700,
+    "pexelsId": 40535771,
+    "source": "https://www.pexels.com/photo/minimalist-concrete-staircase-in-sunlight-40535771/",
+    "quality": 84
+  },
+  {
+    "path": "partners/ch02",
+    "width": 1600,
+    "height": 1100,
+    "pexelsId": 33342702,
+    "source": "https://www.pexels.com/photo/modern-luxury-office-interior-design-with-open-workspace-33342702/",
+    "quality": 84
+  },
+  {
+    "path": "partners/ch02-inset",
+    "width": 800,
+    "height": 1000,
+    "pexelsId": 41028767,
+    "source": "https://www.pexels.com/photo/abstract-shadows-on-concrete-stairs-41028767/",
+    "quality": 84
+  },
+  {
+    "path": "partners/ch03",
+    "width": 2400,
+    "height": 1200,
+    "pexelsId": 28539711,
+    "source": "https://www.pexels.com/photo/aerial-view-of-singapore-skyline-at-twilight-28539711/",
+    "quality": 84
+  },
+  {
+    "path": "partners/ch04",
+    "width": 1000,
+    "height": 1300,
+    "pexelsId": 29079181,
+    "source": "https://www.pexels.com/photo/modern-architectural-bridge-between-skyscrapers-29079181/",
+    "quality": 84
+  },
+  {
+    "path": "partners/ch04-inset",
+    "width": 900,
+    "height": 700,
+    "pexelsId": 31264083,
+    "source": "https://www.pexels.com/photo/modern-cable-stayed-bridge-at-twilight-31264083/",
+    "quality": 84
+  },
+  {
+    "path": "partners/stage-01",
+    "width": 1600,
+    "height": 900,
+    "pexelsId": 33342710,
+    "source": "https://www.pexels.com/photo/modern-luxury-office-interior-design-33342710/",
+    "quality": 84
+  },
+  {
+    "path": "partners/stage-02",
+    "width": 1600,
+    "height": 900,
+    "pexelsId": 34823910,
+    "source": "https://www.pexels.com/photo/modern-office-interior-with-sleek-design-elements-34823910/",
+    "quality": 84
+  },
+  {
+    "path": "partners/stage-03",
+    "width": 1600,
+    "height": 900,
+    "pexelsId": 39019621,
+    "source": "https://www.pexels.com/photo/modern-cable-stayed-bridge-with-city-skyline-39019621/",
+    "quality": 84
+  },
+  {
+    "path": "partners/stage-04",
+    "width": 1600,
+    "height": 900,
+    "pexelsId": 40726543,
+    "source": "https://www.pexels.com/photo/panoramic-view-of-london-skyline-with-tower-structures-40726543/",
+    "quality": 84
+  },
+  {
+    "path": "partners/closing",
+    "width": 2400,
+    "height": 800,
+    "pexelsId": 41439917,
+    "source": "https://www.pexels.com/photo/cable-stayed-bridge-at-sunset-over-river-41439917/",
+    "quality": 84
+  },
+  {
+    "path": "corporate/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 15175963,
+    "source": "https://www.pexels.com/photo/facade-of-office-building-15175963/",
+    "position": "centre",
+    "quality": 80
+  },
+  {
+    "path": "corporate/governance",
+    "width": 1400,
+    "height": 1600,
+    "pexelsId": 32674962,
+    "source": "https://www.pexels.com/photo/modern-lobby-with-wooden-interior-and-large-windows-32674962/",
+    "position": "centre",
+    "quality": 80
+  },
+  {
+    "path": "contact/hero",
+    "width": 2400,
+    "height": 1350,
+    "pexelsId": 40667305,
+    "source": "https://www.pexels.com/photo/modern-glass-building-at-dusk-40667305/",
+    "position": "centre",
+    "quality": 80
+  },
+  {
+    "path": "contact/panel",
+    "width": 900,
+    "height": 600,
+    "pexelsId": 19954875,
+    "source": "https://www.pexels.com/photo/light-in-office-building-19954875/",
+    "position": "centre",
+    "quality": 80
+  }
+]
