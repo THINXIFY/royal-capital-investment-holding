@@ -33,7 +33,7 @@ Company details are kept in `src/config/company.ts`, page content in `src/data/`
 
 ## Environment variables
 
-Set locally in `.env.local`, and on the server in `shared/production.env`. Never commit real values.
+Set locally in `.env.local`, and on the server by the deployment command. Never commit real values.
 
 | Variable                             | Required     | Purpose                                                               |
 | ------------------------------------ | ------------ | --------------------------------------------------------------------- |
@@ -53,37 +53,31 @@ Without email settings, the contact form and document requests say that they are
 
 ## Production deployment
 
-For an Ubuntu server with Nginx and certbot that also hosts other projects. The website runs as its own user and systemd service, with its own Node.js, on a free port bound to `127.0.0.1`. Nginx files of other websites are never changed.
+For the Ubuntu server with Nginx and certbot that also hosts other projects. One command, `deploy/royal-capital.sh`, runs the website as its own user and systemd service, with its own Node.js, in `/opt/royal-capital` on `127.0.0.1:3320`. It stops if another application uses that port, and never changes the Nginx files of other websites.
 
-**First installation**
+**Install the command, or replace it with a new version** (it never replaces itself):
 
 ```bash
 sudo curl -fsSL https://raw.githubusercontent.com/THINXIFY/royal-capital-investment-holding/main/deploy/royal-capital.sh -o /usr/local/bin/royal-capital
-sudo chmod +x /usr/local/bin/royal-capital
-sudo royal-capital
+sudo chmod 755 /usr/local/bin/royal-capital
 ```
 
-It asks for the Resend key and the admin login, builds and starts the website, and publishes it on the domain after you type `LIVE`.
+| Command                           |                                                                                                                                |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `sudo royal-capital`              | Builds and starts the latest `main`. Private until published; a public website asks for approval before the switch             |
+| `sudo royal-capital publish`      | Checks content, DNS and certificate, asks for approval, then switches the domain. On a public website: checks everything again |
+| `sudo royal-capital rollback`     | Returns to the previous version                                                                                                |
+| `sudo royal-capital unpublish`    | Restores the Nginx settings from before the publication                                                                        |
+| `sudo royal-capital admin`        | New admin login                                                                                                                |
+| `sudo royal-capital email on`     | Takes a new Resend key and turns email on once the code from a test message was entered                                        |
+| `sudo royal-capital documents on` | Approves the PDFs in `/opt/royal-capital/documents-inbox` for delivery                                                         |
+| `sudo royal-capital indexing on`  | Allows search engines                                                                                                          |
+| `sudo royal-capital status`       | Overview and latest log lines                                                                                                  |
 
-**Every update:** push to `main`, then run `sudo royal-capital`. The running version stays online during the build, and returns if the new one does not start.
+`email`, `documents` and `indexing` are off by default and can be turned `off` again. Keys and passwords used earlier on the server are refused. If a new version or a publication does not pass its checks, the state before is restored.
 
-| Command                       |                                                       |
-| ----------------------------- | ----------------------------------------------------- |
-| `sudo royal-capital`          | Install or update                                     |
-| `sudo royal-capital settings` | Change the Resend key or the admin login, then update |
-| `sudo royal-capital live`     | Publish without building again                        |
-| `sudo royal-capital status`   | Overview and latest log lines                         |
+**View the website before publishing:** run `ssh -N -L 3320:127.0.0.1:3320 root@2.25.169.72` on your own computer and open `http://localhost:3320`.
 
-**DNS records:** `A @ 2.25.169.72` and `A www 2.25.169.72`.
+**DNS records:** `A @ 2.25.169.72` and `A www 2.25.169.72`, no AAAA records.
 
-| In `/opt/royal-capital` |                                                                                                 |
-| ----------------------- | ----------------------------------------------------------------------------------------------- |
-| `releases/`, `current`  | Last three versions, and the running one                                                        |
-| `shared/production.env` | Settings                                                                                        |
-| `shared/documents/`     | Private PDFs (every PDF here is sent to confirmed visitors). Run the command after adding files |
-| `shared/data/`          | SQLite database. Include it in the backups                                                      |
-| `backup/`               | Previous Nginx settings of this domain                                                          |
-
-### Search engines
-
-Indexing is off by default. After approval, set `NEXT_PUBLIC_ALLOW_INDEXING=true` in `production.env` and deploy again.
+**Back up** `/opt/royal-capital/shared`, `/opt/royal-capital/state` and `/opt/royal-capital/backup`.
