@@ -24,7 +24,7 @@ PORT=3320
 REPO=https://github.com/THINXIFY/royal-capital-investment-holding.git
 BRANCH=${BRANCH:-main}
 APP=/opt/royal-capital
-OLD_APP=/var/www/royal-capital-investment-holding
+OLD_APP=/var/www/royal-capital-investment-holding # and the same with an ending, e.g. .com
 APP_USER=royalcapital
 SERVICE=royal-capital
 UNIT=/etc/systemd/system/$SERVICE.service
@@ -103,7 +103,7 @@ prepare() {
     tmp=$(mktemp -d)
     curl -fsSL -o "$tmp/$file" "https://nodejs.org/dist/$NODE_VERSION/$file"
     echo "$sum  $tmp/$file" | sha256sum -c --quiet - || die "The Node.js download is not the expected file."
-    rm -rf "$APP/node"; mkdir "$APP/node"
+    rm -rf "$APP/node"; install -d -m 755 -o root -g root "$APP/node"
     tar -xzf "$tmp/$file" -C "$APP/node" --strip-components=1 --no-same-owner
     rm -rf "$tmp"
   fi
@@ -115,7 +115,7 @@ prepare() {
 # Every value a setting has had on this server; none may be chosen again.
 old_values() {
   { cat "$STATE/retired" "$STATE/admin" "$STATE/resend-key" "$ENV_FILE" \
-      "$OLD_APP"/shared/*.env "$OLD_APP"/.env* "$OLD_APP"/current/.env* 2>/dev/null || true; } |
+      "$OLD_APP"*/shared/*.env "$OLD_APP"*/.env* "$OLD_APP"*/current/.env* 2>/dev/null || true; } |
     sed -nE "s/^$1=[\"']?([^\"']*)[\"']?[[:space:]]*\$/\1/p" | grep . | sort -u || true
 }
 # Keeps the old values (root only), so that they stay refused.
