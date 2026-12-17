@@ -1,46 +1,259 @@
-import { company, legalName } from "@/config/company";
+import "server-only";
+
+import { company } from "@/config/company";
 import type { ManagedImage } from "@/data/images";
 
 /**
- * Team data. Derived from the registered persons in src/config/company.ts:
- * only confirmed names, titles and registered functions are published.
+ * Team data: the single source for /team.
  *
- * - No executive titles, biographies, qualifications or portraits without
- *   written confirmation.
- * - Deliberately no email addresses, phone numbers or social links.
- * - No structured Person data is generated.
- * - `portrait` stays null until an authorised photograph is supplied; the
- *   card then shows it in place of the initials without layout changes.
+ * Publication rules (enforced by `publishedTeam` below):
+ * - A profile appears only with `status: "confirmed"` after the company
+ *   confirms the appointment.
+ * - An email address appears only with `emailStatus: "active"`: the mailbox
+ *   exists and receives mail.
+ * - `portrait` stays null until an authorised photograph of that person is
+ *   supplied. Never use stock or generated images for a real person.
+ *
+ * Unconfirmed entries stay here for internal review. Pages are server
+ * components and receive only the published list, so unconfirmed data is
+ * never sent to the browser.
  */
+
+export type DepartmentId =
+  | "executive"
+  | "investment-asset-management"
+  | "investment-origination"
+  | "international-brokerage";
+
+export interface Department {
+  id: DepartmentId;
+  label: string;
+}
+
+export const departments: readonly Department[] = [
+  { id: "executive", label: "Executive Leadership" },
+  { id: "investment-asset-management", label: "Investment & Asset Management" },
+  { id: "investment-origination", label: "Investment Origination" },
+  { id: "international-brokerage", label: "International Brokerage" },
+];
+
+export type PublicationStatus = "confirmed" | "proposed";
+export type EmailStatus = "active" | "pending";
+
 export interface TeamMember {
   slug: string;
   name: string;
-  title: string;
-  /** Registered facts only. */
+  position: string;
+  department: DepartmentId;
   bio: string;
+  email: string;
+  emailStatus: EmailStatus;
   portrait: ManagedImage | null;
+  status: PublicationStatus;
+  /** Internal note on what confirms (or is still missing for) this profile. */
+  review: string;
 }
+
+const PENDING =
+  "Proposed roster: awaiting written confirmation of appointment and mailbox.";
+const confirmed = {
+  status: "confirmed",
+  emailStatus: "active",
+  review: "Appointment and mailbox confirmed by the client on 18 December 2026.",
+} as const;
 
 const slugOf = (name: string) =>
   name
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-");
 
-export const teamMembers: readonly TeamMember[] = (
-  company.management ?? []
-).map((person) => ({
-  slug: slugOf(person.name),
-  name: person.name,
-  title: person.title ?? person.role,
-  bio: `${person.title ? `${person.title} of ${legalName}. ` : ""}Registered in the commercial register as a board member${
-    person.signingAuthority
-      ? `, with signing authority by ${person.signingAuthority.toLowerCase()}`
-      : ""
-  }.`,
+type Entry = Pick<TeamMember, "name" | "position" | "department" | "bio"> &
+  Partial<
+    Pick<TeamMember, "emailStatus" | "portrait" | "status" | "review">
+  > & {
+    mailbox: string;
+  };
+
+const entry = ({ mailbox, ...e }: Entry): TeamMember => ({
+  slug: slugOf(e.name),
+  email: `${mailbox}@${company.domain}`,
+  emailStatus: "pending",
   portrait: null,
-}));
+  status: "proposed",
+  review: PENDING,
+  ...e,
+});
+
+export const teamRoster: readonly TeamMember[] = [
+  // ── Executive Leadership ──
+  entry({
+    name: "Rolf Schmied",
+    position: "Chief Executive Officer (CEO)",
+    department: "executive",
+    mailbox: "r.schmied",
+    bio: "Responsible for strategic leadership, corporate development, investment direction and long-term business growth, with a focus on disciplined decision-making and corporate governance.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Bern Henrick",
+    position: "Chief Financial Officer (CFO)",
+    department: "executive",
+    mailbox: "b.henrick",
+    bio: "Responsible for financial strategy, capital management, financial planning, regulatory compliance and risk management across investment activities.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Thomas Weber",
+    position: "Director",
+    department: "executive",
+    mailbox: "t.weber",
+    bio: "Provides strategic oversight of corporate operations, investment initiatives, organisational development and corporate governance.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Arthur Khayat",
+    position: "Chief Management Officer",
+    department: "executive",
+    mailbox: "a.khayat",
+    bio: "Responsible for corporate operations, strategic management, organisational efficiency and coordination across business departments.",
+    ...confirmed,
+  }),
+
+  // ── Investment & Asset Management ──
+  entry({
+    name: "Tomas Finge",
+    position: "Investment Partner",
+    department: "investment-asset-management",
+    mailbox: "t.finge",
+    bio: "Evaluates strategic investment opportunities, contributing market insights, capital allocation expertise and long-term investment perspectives.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Michel Mistry",
+    position: "Asset Manager",
+    department: "investment-asset-management",
+    mailbox: "m.mistry",
+    bio: "Responsible for asset management strategies, portfolio analysis, investment planning and long-term value creation across diverse asset classes.",
+    ...confirmed,
+  }),
+
+  // ── Investment Origination ──
+  entry({
+    name: "Mikael Goodwin",
+    position: "Investment Origination Manager",
+    department: "investment-origination",
+    mailbox: "m.goodwin",
+    bio: "Focuses on identifying investment opportunities, coordinating due diligence and developing strategic relationships with prospective investors and business partners.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Illia Pavlushyn",
+    position: "Investment Origination Manager",
+    department: "investment-origination",
+    mailbox: "i.pavlushyn",
+    bio: "Responsible for investment analysis, market research, opportunity assessment and transaction coordination.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Alexandre Richardson",
+    position: "Investment Origination Associate",
+    department: "investment-origination",
+    mailbox: "a.richardson",
+    bio: "Supports investment origination through market research, opportunity evaluation, preliminary assessments and prospective partner engagement.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Marinel Matalog",
+    position: "Investment Origination Associate",
+    department: "investment-origination",
+    mailbox: "m.matalog",
+    bio: "Supports opportunity identification, market research, investment coordination and relationship development with prospective investors and stakeholders.",
+    ...confirmed,
+  }),
+
+  // ── International Brokerage ──
+  entry({
+    name: "Leo Mistry",
+    position: "International Broker",
+    department: "international-brokerage",
+    mailbox: "l.mistry",
+    bio: "Focuses on international investor relationships, investment opportunity identification and cross-border transaction coordination.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Rina Breininger",
+    position: "International Broker",
+    department: "international-brokerage",
+    mailbox: "r.breininger",
+    bio: "Supports international clients through market research, personalised communication and long-term professional relationship management.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Stéphanie Koch",
+    position: "International Broker",
+    department: "international-brokerage",
+    mailbox: "s.koch",
+    bio: "Supports international investment transactions through market insights, client communication and transaction coordination.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Rafaela Aponte",
+    position: "International Broker",
+    department: "international-brokerage",
+    mailbox: "r.aponte",
+    bio: "Focuses on international investor engagement, client relationships and the development of cross-border business opportunities.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Victor Jabran",
+    position: "International Broker",
+    department: "international-brokerage",
+    mailbox: "v.jabran",
+    bio: "Supports cross-border investment opportunities, international client communication and transaction coordination.",
+    ...confirmed,
+  }),
+  entry({
+    name: "Richard Miller",
+    position: "International Broker",
+    department: "international-brokerage",
+    mailbox: "r.miller",
+    bio: "Focuses on global opportunity sourcing, investor relationships, business development and long-term international partnerships.",
+    ...confirmed,
+  }),
+];
+
+/** What a visitor may see: confirmed profiles; email only when active. */
+export interface PublishedMember {
+  slug: string;
+  name: string;
+  position: string;
+  bio: string;
+  email: string | null;
+  portrait: ManagedImage | null;
+}
+
+export interface PublishedDepartment extends Department {
+  members: readonly PublishedMember[];
+}
+
+/** Departments in fixed order, each with its confirmed members; empty ones are left out. */
+export const publishedTeam: readonly PublishedDepartment[] = departments
+  .map((d) => ({
+    ...d,
+    members: teamRoster
+      .filter((m) => m.department === d.id && m.status === "confirmed")
+      .map(({ slug, name, position, bio, email, emailStatus, portrait }) => ({
+        slug,
+        name,
+        position,
+        bio,
+        email: emailStatus === "active" ? email : null,
+        portrait,
+      })),
+  }))
+  .filter((d) => d.members.length > 0);
 
 /** Initials from the first and last name parts (accents preserved). */
 export function initialsOf(name: string): string {
@@ -58,20 +271,14 @@ export const teamSectionIds = {
 
 export const teamHero = {
   label: "Our people",
-  title: ["Meet our", "leadership."] as const,
+  title: ["The people behind", "our vision."] as const,
   description:
-    "The people responsible for the direction and representation of our company.",
-} as const;
-
-export const teamDirectory = {
-  label: "Leadership",
-  /** Second line completes with the centralised short company name. */
-  titleStart: "The people",
-  description: "The leadership of our company.",
+    "Leadership, expertise and international perspectives united by a commitment to long-term value.",
 } as const;
 
 export const teamClosing = {
-  title: "Let's connect.",
+  title: ["Let’s build", "meaningful relationships."] as const,
   description:
-    "Get in touch to discuss business opportunities and learn more about our company.",
+    "Connect with our team to discuss business opportunities, investments and strategic partnerships.",
+  cta: "Contact our team",
 } as const;

@@ -13,10 +13,10 @@ import { teamHero, teamSectionIds } from "@/data/team";
 /** Indexing rules are inherited from the root layout (noindex until launch). No Person structured data. */
 export const metadata: Metadata = {
   title: "Our team",
-  description: `Meet the leadership of ${company.legal.legalName ?? company.displayName}, a Swiss investment holding company based in Zug.`,
+  description: `Meet the people of ${company.legal.legalName ?? company.displayName}, a Swiss investment holding company based in Zug.`,
 };
 
-/** /team (MB-12R): three sections — compact hero, complete directory, compact closing. */
+/** /team (MB-12R): compact hero, directory by department (confirmed profiles only), compact closing. */
 export default function TeamPage() {
   return (
     <main id={MAIN_CONTENT_ID} tabIndex={-1} className="outline-none">

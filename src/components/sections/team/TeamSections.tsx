@@ -1,29 +1,23 @@
 import { SectionFx } from "@/components/animation/SectionFx";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { EditorialHeading } from "@/components/ui/EditorialHeading";
 import { Section } from "@/components/ui/Section";
-import { company } from "@/config/company";
-import { enquiryHref, routes } from "@/config/navigation";
-import { teamClosing, teamDirectory, teamSectionIds } from "@/data/team";
+import { routes } from "@/config/navigation";
+import { teamClosing, teamSectionIds } from "@/data/team";
 
-import { SectionIntro } from "../home/SectionIntro";
 import { TeamDirectory } from "./TeamDirectory";
 
-/** TM-02 — Team directory (pearl): confirmed people in one consistent grid. */
+/** TM-02 — Team directory (pearl): confirmed people grouped by department. */
 export function TeamDirectorySection() {
   const ID = teamSectionIds.directory;
   return (
     <Section id={ID} tone="pearl" aria-labelledby={`${ID}-title`}>
       <Container>
-        <SectionIntro
-          id={`${ID}-title`}
-          label={teamDirectory.label}
-          title={[teamDirectory.titleStart, `behind ${company.shortName}.`]}
-          description={teamDirectory.description}
-        />
-        <div className="mt-10 md:mt-12">
-          <TeamDirectory />
-        </div>
+        <EditorialHeading id={`${ID}-title`} size="h2" data-fx="heading">
+          Team <em>directory.</em>
+        </EditorialHeading>
+        <TeamDirectory />
       </Container>
       <SectionFx targetId={ID} />
     </Section>
@@ -36,7 +30,6 @@ export function TeamDirectorySection() {
  */
 export function TeamClosing() {
   const ID = teamSectionIds.closing;
-  const contactHref = enquiryHref("general");
   return (
     <section
       id={ID}
@@ -54,18 +47,16 @@ export function TeamClosing() {
               id={`${ID}-title`}
               className="font-serif text-[clamp(2.25rem,1.6rem+2.2vw,3.5rem)] leading-[1.05] text-white"
             >
-              Let&rsquo;s <em className="text-gold">connect.</em>
+              {teamClosing.title[0]}{" "}
+              <em className="text-gold">{teamClosing.title[1]}</em>
             </h2>
             <p className="mt-4 max-w-[30rem] text-body-lg text-fg-muted">
               {teamClosing.description}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-            <Button href={contactHref} arrow>
-              Contact us
-            </Button>
-            <Button href={routes.about} variant="outline" arrow>
-              About our company
+            <Button href={routes.contact} arrow>
+              {teamClosing.cta}
             </Button>
           </div>
         </div>
