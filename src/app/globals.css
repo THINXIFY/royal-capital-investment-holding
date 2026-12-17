@@ -576,19 +576,3 @@ html:not(.js) [data-needs-js] {
     transform: translateX(280%);
   }
 }
-
-/*
- * Crown cursor on everything clickable; the tip of its top diamond is the
- * click point. Unlayered, so it replaces the cursor-pointer utility.
- */
-:is(a[href], button, [role="button"], summary):not(
-  :disabled,
-  [aria-disabled="true"]
-) {
-  cursor:
-    url("/brand/cursor.png") 16 1,
-    pointer;
-  cursor:
-    image-set(url("/brand/cursor.png") 1x, url("/brand/cursor-2x.png") 2x) 16 1,
-    pointer;
-}
