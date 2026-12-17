@@ -29,7 +29,7 @@ npm run dev -- -p 4321
 | `npm run build`     | Production build         |
 | `npm start`         | Run the production build |
 
-Company details are kept in `src/config/company.ts`, page content in `src/data/`, and design tokens in `src/styles/tokens.css` (see `docs/DESIGN-SYSTEM.md`).
+Company details are kept in `src/config/company.ts`, search result texts in `src/data/seo.ts`, structured data in `src/lib/structured-data.ts`, page content in `src/data/`, and design tokens in `src/styles/tokens.css` (see `docs/DESIGN-SYSTEM.md`).
 
 ## Environment variables
 

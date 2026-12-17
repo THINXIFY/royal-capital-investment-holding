@@ -7,6 +7,7 @@ import {
 import { enquiryHref, routes } from "@/config/navigation";
 import { investmentSectors } from "@/data/investment-sectors";
 import { services } from "@/data/services";
+import { formatDate } from "@/lib/format-date";
 
 import { legalRoutes } from "./legal";
 
@@ -78,8 +79,10 @@ export const faqCategories: readonly FaqCategory[] = [
         ],
       },
       {
-        q: "Who is part of the team?",
-        a: "Our team page introduces the leadership of the company.",
+        q: `Who leads ${name}?`,
+        a: (company.management ?? [])
+          .map((m) => `${m.name} is ${m.title} and ${m.role} of ${legalName}.`)
+          .join(" "),
         links: [{ label: "Meet our team", href: routes.team }],
       },
       {
@@ -181,6 +184,11 @@ export const faqCategories: readonly FaqCategory[] = [
     title: "Corporate Information",
     items: [
       {
+        q: `Is ${name} a registered Swiss company?`,
+        a: `Yes. ${legalName} is a Swiss stock corporation, ${company.legal.legalForm}, registered since ${company.legal.registeredSince ? formatDate(company.legal.registeredSince) : ""} in the canton of Zug.`,
+        links: [{ label: "Corporate information", href: routes.corporate }],
+      },
+      {
         q: "Where is the company registered?",
         a: `${legalName} is officially registered in the ${company.legal.registryName} under number ${company.legal.registrationNumber} (UID ${company.legal.uid}). Its registered office is at ${registeredAddress}.`,
         links: [{ label: "Corporate information", href: routes.corporate }],
@@ -220,7 +228,7 @@ export const faqCategories: readonly FaqCategory[] = [
     items: [
       {
         q: "How can I contact you?",
-        a: "Use the contact form. Choose the category that best fits your message, add a few details and send it, so your message reaches the right people.",
+        a: `Write to ${company.contact.email} or use the contact form. Choose the category that best fits your message and add a few details, so it reaches the right people.`,
         links: [
           {
             label: "Contact us",

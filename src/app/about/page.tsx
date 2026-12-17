@@ -14,8 +14,8 @@ import { aboutImages } from "@/data/images";
 
 /** Indexing rules are inherited from the root layout (noindex until launch). */
 export const metadata: Metadata = {
-  title: "About us",
-  description: `${legalName}: an officially registered Swiss investment holding company in Zug, focused on strategic investments, business participation and international development.`,
+  title: "About our investment holding company",
+  description: `${legalName}: a registered Swiss investment holding company in Zug. Who we are, what we do and the values that guide our work.`,
 };
 
 /** /about (MB-06): AB-01 → AB-07. Header and footer come from the root layout. */

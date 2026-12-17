@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SectionFx } from "@/components/animation/SectionFx";
 import { FaqDirectory } from "@/components/sections/faq/FaqDirectory";
 import { LegalHero } from "@/components/sections/legal/LegalHero";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { MAIN_CONTENT_ID } from "@/components/shared/SkipLink";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -12,8 +13,9 @@ import { company } from "@/config/company";
 import { enquiryHref, isRouteAvailable } from "@/config/navigation";
 import { faqCategories, faqContact, faqHero, faqSectionIds } from "@/data/faq";
 import { ENQUIRY_ATTR } from "@/lib/enquiry/schema";
+import { faqJsonLd } from "@/lib/structured-data";
 
-/** Indexing rules are inherited from the root layout (noindex until launch). No FAQPage structured data. */
+/** Indexing rules are inherited from the root layout (noindex until launch). */
 export const metadata: Metadata = {
   title: "Frequently asked questions",
   description: `Answers to common questions about ${company.displayName}: our company, investment sectors, professional services, partnerships and enquiries.`,
@@ -34,6 +36,7 @@ export default function FaqPage() {
 
   return (
     <main id={MAIN_CONTENT_ID} tabIndex={-1} className="outline-none">
+      <JsonLd data={faqJsonLd(faqCategories.flatMap((c) => c.items))} />
       <LegalHero
         id={faqSectionIds.hero}
         label={faqHero.label}

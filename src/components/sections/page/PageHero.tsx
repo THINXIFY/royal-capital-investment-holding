@@ -126,7 +126,7 @@ export function PageHero({
                     data-page-hero="line"
                     className={i === 1 ? "block text-gold italic" : "block"}
                   >
-                    {line}
+                    {line}{" "}
                   </span>
                   {i === 0 ? " " : null}
                 </span>

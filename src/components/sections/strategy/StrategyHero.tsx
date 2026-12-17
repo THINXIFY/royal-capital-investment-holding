@@ -66,7 +66,7 @@ export function StrategyHero() {
             >
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-page-hero="line" className="block">
-                  {strategyHero.title[0]}
+                  {strategyHero.title[0]}{" "}
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.1em]">

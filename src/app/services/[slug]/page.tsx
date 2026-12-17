@@ -5,14 +5,17 @@ import { SectorHero } from "@/components/sections/sector/SectorHero";
 import { ServiceExpertise } from "@/components/sections/service-detail/ServiceExpertise";
 import { ServiceOverview } from "@/components/sections/service-detail/ServiceOverview";
 import { ServiceRelated } from "@/components/sections/service-detail/ServiceRelated";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { MAIN_CONTENT_ID } from "@/components/shared/SkipLink";
-import { company } from "@/config/company";
+import { routes } from "@/config/navigation";
 import { serviceDetailImages, serviceImages } from "@/data/images";
 import {
   serviceDetails,
   serviceDetailSectionIds as ids,
 } from "@/data/service-details";
+import { serviceDescriptions } from "@/data/seo";
 import { services } from "@/data/services";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/structured-data";
 
 /** Only the six centralised service slugs exist; anything else is a 404. */
 export const dynamicParams = false;
@@ -37,7 +40,7 @@ export async function generateMetadata({
   if (!service) return {};
   return {
     title: `${service.name} · Services`,
-    description: `${company.displayName}: ${serviceDetails[service.slug].intro}`,
+    description: serviceDescriptions[service.slug],
   };
 }
 
@@ -53,6 +56,19 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <main id={MAIN_CONTENT_ID} tabIndex={-1} className="outline-none">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Services", path: routes.services },
+          { name: service.name, path: routes.service(service.slug) },
+        ])}
+      />
+      <JsonLd
+        data={serviceJsonLd({
+          name: service.name,
+          description: serviceDescriptions[service.slug],
+          path: routes.service(service.slug),
+        })}
+      />
       <SectorHero
         id={ids.hero}
         label="Our services"

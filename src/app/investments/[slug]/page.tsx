@@ -5,14 +5,17 @@ import { SectorFocus } from "@/components/sections/sector/SectorFocus";
 import { SectorHero } from "@/components/sections/sector/SectorHero";
 import { SectorOverview } from "@/components/sections/sector/SectorOverview";
 import { SectorRelated } from "@/components/sections/sector/SectorRelated";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { MAIN_CONTENT_ID } from "@/components/shared/SkipLink";
-import { company } from "@/config/company";
+import { routes } from "@/config/navigation";
 import { sectorDetailImages, sectorImages } from "@/data/images";
 import { investmentSectors } from "@/data/investment-sectors";
 import {
   sectorDetails,
   sectorDetailSectionIds as ids,
 } from "@/data/sector-details";
+import { sectorDescriptions } from "@/data/seo";
+import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 /** Only the nine centralised sector slugs exist; anything else is a 404. */
 export const dynamicParams = false;
@@ -36,8 +39,8 @@ export async function generateMetadata({
   const sector = find(slug);
   if (!sector) return {};
   return {
-    title: `${sector.name} · Investment sector`,
-    description: `${company.displayName}: ${sectorDetails[sector.slug].intro}`,
+    title: `${sector.name} · Investments`,
+    description: sectorDescriptions[sector.slug],
   };
 }
 
@@ -53,6 +56,12 @@ export default async function SectorPage({ params }: SectorPageProps) {
 
   return (
     <main id={MAIN_CONTENT_ID} tabIndex={-1} className="outline-none">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Investments", path: routes.investments },
+          { name: sector.name, path: routes.investment(sector.slug) },
+        ])}
+      />
       <SectorHero
         id={ids.hero}
         number={number}

@@ -100,7 +100,7 @@ export function PartnersHero() {
             >
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-page-hero="line" className="block">
-                  {partnersHero.title[0]}
+                  {partnersHero.title[0]}{" "}
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.1em]">

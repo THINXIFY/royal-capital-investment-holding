@@ -6,10 +6,11 @@ import { Footer } from "@/components/layout/Footer";
 import { DocumentsHost } from "@/components/documents/DocumentsHost";
 import { Header } from "@/components/layout/Header";
 import { PublicOnly } from "@/components/layout/PublicOnly";
+import { JsonLd } from "@/components/shared/JsonLd";
 import { SkipLink } from "@/components/shared/SkipLink";
 import { site } from "@/config/site";
-import { organizationJsonLd } from "@/lib/organization-json-ld";
 import { inter, playfair } from "@/lib/fonts";
+import { siteJsonLd } from "@/lib/structured-data";
 
 import "./globals.css";
 
@@ -29,6 +30,8 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "./",
   },
+  // Google Search Console.
+  verification: { google: "ZVI69N9JMDlFNs6jSZ0z4vRlzwuq01JwNUDKRubC8fA" },
   twitter: { card: "summary_large_image" },
   robots: site.allowIndexing
     ? { index: true, follow: true }
@@ -63,10 +66,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsDetectionScript }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: organizationJsonLd }}
-        />
+        <JsonLd data={siteJsonLd} />
       </head>
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) inject attributes on <body> before hydration. */}
       <body

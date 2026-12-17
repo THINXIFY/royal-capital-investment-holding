@@ -82,7 +82,7 @@ export function HomeHero() {
                     data-hero-anim="line"
                     className={`block ${line.className}`}
                   >
-                    {line.text}
+                    {line.text}{" "}
                   </span>
                   {i === 0 ? " " : null}
                 </span>
