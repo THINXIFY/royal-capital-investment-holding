@@ -11,9 +11,11 @@
 *.env
 !.env.example
 
-# private documents (confidential)
+# document delivery (only PDFs and instructions are tracked)
 /private/documents/*
 !/private/documents/README.md
+!/private/documents/*.[pP][dD][fF]
+/private/documents/.*
 
 # database: document request log, admin sessions
 /.data/

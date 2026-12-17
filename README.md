@@ -81,3 +81,21 @@ sudo chmod 755 /usr/local/bin/royal-capital
 **DNS records:** `A @ 2.25.169.72` and `A www 2.25.169.72`, no AAAA records.
 
 **Back up** `/opt/royal-capital/shared`, `/opt/royal-capital/state` and `/opt/royal-capital/backup`.
+
+### Deploy the document PDFs
+
+On the VPS, deploy the latest `main`, copy its PDFs to the document inbox, and
+activate them for OTP delivery.
+
+```bash
+sudo royal-capital &&
+  sudo install -m 600 -t /opt/royal-capital/documents-inbox -- /opt/royal-capital/current/private/documents/*.pdf &&
+  sudo royal-capital documents on
+```
+
+Review the filenames the command prints before typing `APPROVE`. It activates
+every PDF in the inbox, including any from an earlier upload. If `sudo
+royal-capital status` reports `Email: off`, run `sudo royal-capital email on` and
+complete the Resend confirmation. Request the documents on the Contact page
+using an inbox you can access, enter the emailed code, and check that the
+follow-up email contains all the expected PDFs.

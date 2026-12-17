@@ -108,8 +108,6 @@ export async function sendDocumentsEmail(
 ) {
   const title = "Your documents";
   const intro = `Thank you for your interest in ${company.displayName}. The documents you requested are attached to this email.`;
-  const note =
-    "These documents are confidential and intended for you personally.";
   const rows = documents
     .map(
       (d) =>
@@ -124,10 +122,9 @@ export async function sendDocumentsEmail(
         "The documents you requested are attached.",
         title,
         `${paragraph(intro)}
-<tr><td style="padding:18px 36px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${c.gold};">${rows}</table></td></tr>
-${paragraph(note, "20px 36px 36px")}`,
+<tr><td style="padding:18px 36px 36px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${c.gold};">${rows}</table></td></tr>`,
       ),
-      text: `${title}\n\n${intro}\n\n${documents.map((d) => `- ${d.filename}`).join("\n")}\n\n${note}\n\n${signature.join("\n")}\n`,
+      text: `${title}\n\n${intro}\n\n${documents.map((d) => `- ${d.filename}`).join("\n")}\n\n${signature.join("\n")}\n`,
     },
     documents,
   );

@@ -397,19 +397,14 @@ export function SentStep({
           up, they are emailed to the visitor at this step.
         </PreviewNote>
       ) : (
-        <>
-          <p className={textClass}>
-            We have sent them to{" "}
-            <strong className="font-medium [overflow-wrap:anywhere] text-fg">
-              {email.trim()}
-            </strong>
-            . Please check your inbox, and your spam folder if you cannot find
-            the email.
-          </p>
-          <p className={textClass}>
-            The documents are confidential and intended for you personally.
-          </p>
-        </>
+        <p className={textClass}>
+          We have sent them to{" "}
+          <strong className="font-medium [overflow-wrap:anywhere] text-fg">
+            {email.trim()}
+          </strong>
+          . Please check your inbox, and your spam folder if you cannot find
+          the email.
+        </p>
       )}
       <Button onClick={onClose} className={cn(actionClass, "mt-8")}>
         Done
