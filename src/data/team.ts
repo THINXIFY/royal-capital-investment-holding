@@ -171,7 +171,7 @@ export const teamRoster: readonly TeamMember[] = [
     name: "Leo Mistry",
     position: "International Broker",
     department: "international-brokerage",
-    mailbox: "l.mistry",
+    mailbox: "leo.mistry",
     bio: "Focuses on international investor relationships, investment opportunity identification and cross-border transaction coordination.",
     ...confirmed,
   }),
