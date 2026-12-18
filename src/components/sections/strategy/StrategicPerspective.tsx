@@ -88,6 +88,9 @@ export function StrategicPerspective() {
                       src={strategyImages.perspective.src}
                       alt={strategyImages.perspective.alt}
                       fill
+                      style={{
+                        objectPosition: strategyImages.perspective.position,
+                      }}
                       sizes="(min-width: 1024px) 34vw, 80vw"
                       className="object-cover"
                     />

@@ -61,6 +61,7 @@ export function ServicePanel({
           src={image.src}
           alt={image.alt}
           fill
+          style={{ objectPosition: image.position }}
           sizes="(min-width: 1024px) 20rem, (min-width: 640px) 40vw, 92vw"
           className={cn(
             "object-cover transition-transform duration-[1400ms] ease-(--ease-editorial) group-hover/panel:scale-[1.04]",

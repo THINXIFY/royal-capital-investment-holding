@@ -101,6 +101,7 @@ export function ServiceOverview({
                       src={image.src}
                       alt={image.alt}
                       fill
+                      style={{ objectPosition: image.position }}
                       sizes="(min-width: 1024px) 42vw, 92vw"
                       className="object-cover"
                     />

@@ -14,7 +14,7 @@ export interface ServiceItem {
   summary: string;
   /** Detail page, only when the route exists. */
   href?: string | null;
-  image: { src: string; alt: string; placeholder: boolean };
+  image: { src: string; alt: string; placeholder: boolean; position?: string };
 }
 
 /**
@@ -172,6 +172,7 @@ export function ServicesNavigatorClient({
                         src={item.image.src}
                         alt={item.image.alt}
                         fill
+                        style={{ objectPosition: item.image.position }}
                         sizes="(min-width: 768px) 80vw, 100vw"
                         className="object-cover"
                       />
@@ -202,6 +203,7 @@ export function ServicesNavigatorClient({
                   src={item.image.src}
                   alt=""
                   fill
+                  style={{ objectPosition: item.image.position }}
                   sizes="(min-width: 1280px) 30rem, 34vw"
                   className={cn(
                     "object-cover transition-[opacity,scale] duration-[900ms] ease-(--ease-editorial)",

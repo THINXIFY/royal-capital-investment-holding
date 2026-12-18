@@ -29,6 +29,7 @@ export function ServicesNavigator() {
       src: serviceImages[s.slug].src,
       alt: serviceImages[s.slug].alt,
       placeholder: serviceImages[s.slug].placeholder,
+      position: serviceImages[s.slug].position,
     },
   }));
 

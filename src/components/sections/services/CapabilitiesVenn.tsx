@@ -309,6 +309,7 @@ export function CapabilitiesVenn({
                       alt={i === active ? img.alt : ""}
                       aria-hidden={i !== active}
                       fill
+                      style={{ objectPosition: img.position }}
                       sizes="(min-width: 1024px) 15rem, 44vw"
                       className={cn(
                         "object-cover transition-[opacity,transform] duration-[900ms] ease-(--ease-editorial)",

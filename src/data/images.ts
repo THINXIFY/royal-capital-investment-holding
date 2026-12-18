@@ -4,10 +4,13 @@ import type { ServiceSlug } from "@/data/services";
 /**
  * Homepage image manifest — the single place photography is referenced.
  *
- * All photographs are licensed under the Pexels License (free for commercial
- * use, no attribution required; https://www.pexels.com/license/). Files are
- * stored locally, graded and cropped by scripts/process-photography.mjs from
- * the sources recorded here (and in scripts/photography.json).
+ * Photographs are licensed under the Pexels License (free for commercial
+ * use, no attribution required; https://www.pexels.com/license/), graded and
+ * cropped by scripts/process-photography.mjs from the sources recorded here
+ * (and in scripts/photography.json). Exceptions are marked `supplied`:
+ * photographs provided by the client, graded by
+ * scripts/process-supplied-photography.mjs (originals in
+ * assets/photography/supplied/).
  *
  * Photographs are illustrative: they depict sectors and settings, not
  * company-owned properties, offices, facilities or holdings.
@@ -23,6 +26,11 @@ export interface ManagedImage {
   placeholder: boolean;
   /** Provenance of a licensed photograph. */
   credit?: { source: string; licence: string };
+  /**
+   * Focal point (CSS object-position, e.g. "50% 30%") so the subject stays in
+   * frame when one photograph fills both portrait and landscape frames.
+   */
+  position?: string;
 }
 
 const PEXELS = "Pexels License";
@@ -43,6 +51,103 @@ const photo = (
   placeholder: false,
   credit: { source, licence: PEXELS },
 });
+
+/** Photograph supplied by the client (stored at native size). */
+const supplied = (
+  /** File under public/images/services/supplied/, or a path ending in a name (e.g. strategy/supplied/x). */
+  name: string,
+  width: number,
+  height: number,
+  alt: string,
+  direction: string,
+  position?: string,
+): ManagedImage => ({
+  src: `/images/${name.includes("/") ? name : `services/supplied/${name}`}.webp`,
+  width,
+  height,
+  alt,
+  direction,
+  placeholder: false,
+  credit: {
+    source: "Supplied by the client",
+    licence: "Supplied by the client; licence held by the client",
+  },
+  ...(position ? { position } : {}),
+});
+
+/** Client-supplied photographs, defined once and reused by slot. */
+const suppliedPhotos = {
+  ventureMarketing: supplied(
+    "venture-marketing",
+    1000,
+    667,
+    "Woman using a tablet surrounded by social media and online shopping icons",
+    "Digital marketing and customer engagement. 3:2; subject on the left.",
+    "35% 40%",
+  ),
+  connectingBusinesses: supplied(
+    "connecting-businesses",
+    1000,
+    667,
+    "Business people shaking hands outdoors while colleagues applaud",
+    "Connecting businesses: partners meeting in a city plaza. 3:2.",
+    "52% 50%",
+  ),
+  mergersAcquisitions: supplied(
+    "mergers-acquisitions",
+    667,
+    1000,
+    "Silhouettes of two business people shaking hands in front of an office window",
+    "Agreement between two parties, backlit. Portrait 2:3; keep the handshake in frame.",
+    "50% 55%",
+  ),
+  strategicAdvisory: supplied(
+    "strategic-advisory",
+    667,
+    1000,
+    "Colleagues talking by a bright window behind a glass table with charts and a tablet",
+    "Advisory discussion with financial charts in the foreground. Portrait 2:3.",
+    "50% 30%",
+  ),
+  financialObjectives: supplied(
+    "financial-objectives",
+    1000,
+    667,
+    "Hands holding pens over printed financial charts on a desk",
+    "Financial Objectives: reviewing figures. 3:2.",
+  ),
+  corporateStrategy: supplied(
+    "corporate-strategy",
+    1000,
+    583,
+    "Executives talking beside a board sketched with growth and planning icons",
+    "Corporate Strategy: leadership discussion in a meeting room. ≈12:7.",
+    "80% 50%",
+  ),
+  acquisitionOpportunities: supplied(
+    "acquisition-opportunities",
+    1000,
+    667,
+    "Business people shaking hands behind a desk with charts, a pen and a laptop",
+    "Acquisition Opportunities: agreement in the background, analysis in front. 3:2.",
+    "45% 50%",
+  ),
+  marketResearch: supplied(
+    "market-research",
+    1000,
+    750,
+    "Two colleagues seen from above working through charts on a laptop, tablet and papers",
+    "Market Research: overhead desk with analysis materials. 4:3.",
+  ),
+  wayOfThinking: supplied(
+    "strategy/supplied/way-of-thinking",
+    714,
+    1000,
+    "Three colleagues at a meeting table with printed charts and a tablet",
+    "Our way of thinking: people at work in a bright office. ≈5:7.",
+    "50% 40%",
+  ),
+} as const;
 
 const sector = (
   slug: InvestmentSectorSlug,
@@ -72,9 +177,9 @@ export const strategicPartnershipsImage = photo(
   "home/strategic-partnerships",
   1920,
   1200,
-  "Empty conference room with floor-to-ceiling windows overlooking a city skyline",
-  "Luxurious boardroom overlooking a financial district; natural daylight; no people or branding. 16:10.",
-  "https://www.pexels.com/photo/modern-conference-room-with-panoramic-windows-41500534/",
+  "Two business people shaking hands beside a window in a bright office",
+  "Strategic partnerships: an agreement between partners in natural daylight; no branding. 16:10.",
+  "https://www.pexels.com/photo/a-man-and-a-woman-shaking-hands-7643738/",
 );
 
 export const sectorImages: Record<InvestmentSectorSlug, ManagedImage> = {
@@ -157,24 +262,9 @@ export const serviceImages: Record<ServiceSlug, ManagedImage> = {
     "Commercial property at dusk; no screens or trading platforms. 7:5.",
     "https://www.pexels.com/photo/twilight-skyline-of-frankfurt-s-financial-district-31530239/",
   ),
-  "venture-marketing": service(
-    "venture-marketing",
-    "Strategy discussion around a whiteboard in a modern office",
-    "Modern business strategy environment. 7:5.",
-    "https://www.pexels.com/photo/colleagues-having-a-meeting-5439478/",
-  ),
-  "mergers-acquisitions": service(
-    "mergers-acquisitions",
-    "Meeting room with a timber table and black leather chairs",
-    "Sophisticated corporate meeting room. 7:5.",
-    "https://www.pexels.com/photo/black-padded-leather-office-chairs-2976970/",
-  ),
-  "corporate-strategic-advisory": service(
-    "corporate-strategic-advisory",
-    "Quiet boardroom with a long table beside tall windows",
-    "Premium executive boardroom. 7:5.",
-    "https://www.pexels.com/photo/empty-conference-room-19841124/",
-  ),
+  "venture-marketing": suppliedPhotos.ventureMarketing,
+  "mergers-acquisitions": suppliedPhotos.mergersAcquisitions,
+  "corporate-strategic-advisory": suppliedPhotos.strategicAdvisory,
 };
 
 /* ── MB-05R art-directed compositions ─────────────────────────────────── */
@@ -506,9 +596,9 @@ export const aboutImages = {
       "perspective-04",
       1000,
       1300,
-      "Daylit office lounge with booths beside tall windows",
-      "Strategic relationships: a place to meet. 10:13.",
-      "https://www.pexels.com/photo/interior-of-a-modern-office-lobby-22725910/",
+      "Two colleagues shaking hands in a sunlit office corridor",
+      "Strategic relationships: a handshake in daylight. 10:13.",
+      "https://www.pexels.com/photo/woman-and-man-shaking-hands-in-a-hallway-13801813/",
     ),
   ],
   closing: about(
@@ -985,6 +1075,16 @@ const sv = (
     `https://www.pexels.com/photo/${source}`,
   );
 
+/** Former /services "Capital" photograph; still used on the asset management page. */
+const connectCapital = sv(
+  "connect-capital",
+  1200,
+  900,
+  "Calculator and pen resting on a printed financial report",
+  "Capital. 4:3.",
+  "financial-analysis-with-calculator-and-report-33175667/",
+);
+
 /**
  * /services photography (the directory reuses `serviceImages`). Illustrative
  * interiors and architecture only: none are company offices or property.
@@ -1015,14 +1115,7 @@ export const servicesPageImages = {
     "top-view-of-people-writing-on-papers-7698796/",
   ),
   connected: {
-    capital: sv(
-      "connect-capital",
-      1200,
-      900,
-      "Calculator and pen resting on a printed financial report",
-      "Capital. 4:3.",
-      "financial-analysis-with-calculator-and-report-33175667/",
-    ),
+    capital: suppliedPhotos.financialObjectives,
     assets: sv(
       "connect-assets",
       1200,
@@ -1057,22 +1150,8 @@ export const servicesPageImages = {
       "Evaluation. 7:5.",
       "magnifying-glass-on-top-of-document-6801648/",
     ),
-    sv(
-      "stage-03",
-      1400,
-      1000,
-      "Open high floor of a tower overlooking a city through tall windows",
-      "Strategic direction. 7:5.",
-      "empty-space-on-a-high-floor-in-a-skyscraper-14840820/",
-    ),
-    sv(
-      "stage-04",
-      1400,
-      1000,
-      "Hands pointing to charts and tables spread across a desk",
-      "Collaboration. 7:5.",
-      "people-hands-around-charts-on-table-7691720/",
-    ),
+    suppliedPhotos.corporateStrategy,
+    suppliedPhotos.marketResearch,
     sv(
       "stage-05",
       1400,
@@ -1122,7 +1201,12 @@ const svx = servicesPageImages;
  */
 export const serviceDetailImages: Record<
   ServiceSlug,
-  { hero: ManagedImage; areas: readonly ManagedImage[] }
+  {
+    hero: ManagedImage;
+    /** Overview photograph when it should differ from `serviceImages`. */
+    overview?: ManagedImage;
+    areas: readonly ManagedImage[];
+  }
 > = {
   "real-estate": {
     hero: sdv(
@@ -1150,7 +1234,7 @@ export const serviceDetailImages: Record<
       true,
     ),
     areas: [
-      svx.stages[0]!,
+      suppliedPhotos.financialObjectives,
       sdv(
         "wealth-management/focus-2",
         "Open notebook and pen on a sunlit desk",
@@ -1168,7 +1252,7 @@ export const serviceDetailImages: Record<
       true,
     ),
     areas: [
-      svx.connected.capital,
+      connectCapital,
       sdx["strategic-opportunities"].focus[2]!,
       investmentsImages.criteria[3]!,
       sdx["private-equity"].focus[2]!,
@@ -1181,12 +1265,9 @@ export const serviceDetailImages: Record<
       "modern-open-space-office-with-large-windows-28715052/",
       true,
     ),
+    overview: suppliedPhotos.connectingBusinesses,
     areas: [
-      sdv(
-        "venture-marketing/focus-1",
-        "Hand behind frosted glass beside handwritten sticky notes",
-        "sticky-notes-on-the-glass-panel-6592369/",
-      ),
+      suppliedPhotos.marketResearch,
       sdv(
         "venture-marketing/focus-2",
         "Laptop, notebook and phone on a timber desk in soft sunlight",
@@ -1204,7 +1285,7 @@ export const serviceDetailImages: Record<
       true,
     ),
     areas: [
-      sdx["private-equity"].focus[0]!,
+      suppliedPhotos.acquisitionOpportunities,
       svx.stages[1]!,
       sdx["private-equity"].focus[3]!,
       sdx["private-equity"].focus[1]!,
@@ -1218,7 +1299,7 @@ export const serviceDetailImages: Record<
       true,
     ),
     areas: [
-      svx.stages[2]!,
+      suppliedPhotos.corporateStrategy,
       svx.expertiseInset,
       sdx["strategic-opportunities"].focus[3]!,
       sdv(
@@ -1259,14 +1340,7 @@ export const strategyImages = {
     "Dramatic upward perspective of European financial architecture. 16:9.",
     "white-concrete-buildings-442580/",
   ),
-  perspective: st(
-    "perspective",
-    1000,
-    1300,
-    "Looking up through a tall atrium of balconies to a grid skylight",
-    "Monumental architectural interior. 10:13.",
-    "modern-building-atrium-with-skylight-33196899/",
-  ),
+  perspective: suppliedPhotos.wayOfThinking,
   perspectiveInset: st(
     "perspective-inset",
     700,
@@ -1470,17 +1544,17 @@ export const partnersImages = {
       "stage-01",
       1600,
       900,
-      "Calm executive lounge with timber floor and low seating",
-      "Connect. 16:9.",
-      "modern-luxury-office-interior-design-33342710/",
+      "Two colleagues meeting in a bright white office corridor",
+      "Connect: a first conversation. 16:9.",
+      "business-meeting-in-modern-office-hallway-39204852/",
     ),
     pt(
       "stage-02",
       1600,
       900,
-      "Office corridor with marble, timber and glass partitions",
-      "Understand. 16:9.",
-      "modern-office-interior-with-sleek-design-elements-34823910/",
+      "Woman listening across a table during a business conversation",
+      "Understand: listening first. 16:9.",
+      "two-people-talking-in-an-office-setting-23496868/",
     ),
     pt(
       "stage-03",

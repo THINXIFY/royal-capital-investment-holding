@@ -257,6 +257,7 @@ export function ApproachNavigator({
                         src={img.src}
                         alt={img.alt}
                         fill
+                        style={{ objectPosition: img.position }}
                         sizes="(min-width: 1024px) 44rem, 92vw"
                         className="object-cover"
                       />

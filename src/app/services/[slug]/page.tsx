@@ -80,7 +80,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       />
       <ServiceOverview
         detail={detail}
-        image={serviceImages[service.slug]}
+        image={images.overview ?? serviceImages[service.slug]}
         number={number}
         name={service.name}
       />

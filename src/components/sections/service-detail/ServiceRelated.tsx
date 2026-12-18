@@ -59,6 +59,7 @@ export function ServiceRelated({
                     src={serviceImages[s.slug].src}
                     alt=""
                     fill
+                    style={{ objectPosition: serviceImages[s.slug].position }}
                     sizes="(min-width: 1024px) 38rem, (min-width: 768px) 46vw, 92vw"
                     className="object-cover transition-transform duration-[1400ms] ease-(--ease-editorial) group-hover/card:scale-[1.05] group-focus-visible/card:scale-[1.05]"
                   />

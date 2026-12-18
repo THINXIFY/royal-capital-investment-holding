@@ -113,6 +113,7 @@ export function ExpertiseRows({
                           src={img.src}
                           alt={img.alt}
                           fill
+                          style={{ objectPosition: img.position }}
                           sizes="92vw"
                           className="object-cover"
                         />
@@ -136,6 +137,7 @@ export function ExpertiseRows({
               alt={i === active ? img.alt : ""}
               aria-hidden={i !== active}
               fill
+              style={{ objectPosition: img.position }}
               sizes="(min-width: 1280px) 38rem, 46vw"
               className={cn(
                 "object-cover transition-[opacity,transform] duration-[900ms] ease-(--ease-editorial)",
