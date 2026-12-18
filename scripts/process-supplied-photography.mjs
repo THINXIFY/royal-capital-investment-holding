@@ -4,7 +4,9 @@
  * a light navy soft-light pass) and writes WebP to public/images/<path>.webp.
  * Native size is kept; nothing is upscaled. Originals stay outside public/.
  *
- *   node scripts/process-supplied-photography.mjs
+ *   node scripts/process-supplied-photography.mjs [output paths…]
+ *
+ * With output paths (e.g. home-new/our-story-large), only those are written.
  */
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -31,9 +33,14 @@ const list = [
   ],
   ["Market Research.jpg", "services/supplied/market-research"],
   ["way of thinking - strategy page.jpg", "strategy/supplied/way-of-thinking"],
+  ["our-story-large.jpg", "home-new/our-story-large"],
+  ["our-story-small.png", "home-new/our-story-small"],
 ];
 
+const only = process.argv.slice(2);
+
 for (const [file, path] of list) {
+  if (only.length && !only.includes(path)) continue;
   const input = resolve(root, "assets/photography/supplied", file);
   const { width, height } = await sharp(input).rotate().metadata();
   const graded = await sharp(input)

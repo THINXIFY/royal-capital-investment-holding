@@ -322,6 +322,23 @@ html[data-scroll-locked] body {
 }
 
 /* Strategy navigator auto-advance: one segment of progress per stage. */
+/* Proposed homepage (/home-new) hero: a gold bead travels down the scroll cue. */
+@media (prefers-reduced-motion: no-preference) {
+  .hn-scroll-cue {
+    animation: hn-scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}
+
+@keyframes hn-scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(300%);
+  }
+}
+
 @keyframes stage-progress {
   from {
     transform: scaleX(0);

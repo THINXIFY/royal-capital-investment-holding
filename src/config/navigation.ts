@@ -274,6 +274,8 @@ export const legalNavigation: readonly NavItem[] = [
 /** Routes whose first section is a full-bleed dark hero the header overlays. */
 export const overlayHeaderRoutes: ReadonlySet<string> = new Set<string>([
   routes.home,
+  // Proposed homepage preview (unlinked, noindex) awaiting client approval.
+  "/home-new",
   routes.about,
   routes.investments,
   ...investmentSectors.map((s) => routes.investment(s.slug)),
