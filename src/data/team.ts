@@ -124,14 +124,6 @@ export const teamRoster: readonly TeamMember[] = [
 
   // ── Investment & Asset Management ──
   entry({
-    name: "Tomas Finge",
-    position: "Investment Partner",
-    department: "investment-asset-management",
-    mailbox: "t.finge",
-    bio: "Evaluates strategic investment opportunities, contributing market insights, capital allocation expertise and long-term investment perspectives.",
-    ...confirmed,
-  }),
-  entry({
     name: "Michel Mistry",
     position: "Asset Manager",
     department: "investment-asset-management",
