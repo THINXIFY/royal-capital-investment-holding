@@ -59,7 +59,8 @@ const PENDING =
 const confirmed = {
   status: "confirmed",
   emailStatus: "active",
-  review: "Appointment and mailbox confirmed by the client on 18 December 2026.",
+  review:
+    "Appointment and mailbox confirmed by the client on 18 December 2026.",
 } as const;
 
 const slugOf = (name: string) =>
@@ -232,17 +233,16 @@ export interface PublishedMember {
   bio: string;
   email: string | null;
   portrait: ManagedImage | null;
+  department: string;
 }
 
-export interface PublishedDepartment extends Department {
-  members: readonly PublishedMember[];
-}
-
-/** Departments in fixed order, each with its confirmed members; empty ones are left out. */
-export const publishedTeam: readonly PublishedDepartment[] = departments
-  .map((d) => ({
-    ...d,
-    members: teamRoster
+/**
+ * Every confirmed person in one list, in department order (leadership first),
+ * each carrying their department label for display on the card.
+ */
+export const publishedMembers: readonly PublishedMember[] = departments.flatMap(
+  (d) =>
+    teamRoster
       .filter((m) => m.department === d.id && m.status === "confirmed")
       .map(({ slug, name, position, bio, email, emailStatus, portrait }) => ({
         slug,
@@ -251,9 +251,21 @@ export const publishedTeam: readonly PublishedDepartment[] = departments
         bio,
         email: emailStatus === "active" ? email : null,
         portrait,
+        department: d.label,
       })),
-  }))
-  .filter((d) => d.members.length > 0);
+);
+
+/** Labels of departments that have at least one published member, in order. */
+export const publishedDepartments: readonly string[] = [
+  ...new Set(publishedMembers.map((m) => m.department)),
+];
+
+export const teamIntro = {
+  text: "Our team brings together executive leadership, investment expertise and international reach. Each member can be contacted directly using the details on their profile.",
+  enquiriesLabel: "General enquiries",
+  enquiriesText:
+    "Not sure who to contact? Send us your enquiry and we will direct it to the right person.",
+} as const;
 
 /** Initials from the first and last name parts (accents preserved). */
 export function initialsOf(name: string): string {

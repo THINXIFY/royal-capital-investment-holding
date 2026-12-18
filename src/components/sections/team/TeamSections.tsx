@@ -8,7 +8,7 @@ import { teamClosing, teamSectionIds } from "@/data/team";
 
 import { TeamDirectory } from "./TeamDirectory";
 
-/** TM-02 — Team directory (pearl): confirmed people grouped by department. */
+/** TM-02 — Team directory (pearl): all confirmed people in one grid. */
 export function TeamDirectorySection() {
   const ID = teamSectionIds.directory;
   return (
