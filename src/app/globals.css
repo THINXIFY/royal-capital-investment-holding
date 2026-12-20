@@ -329,6 +329,25 @@ html[data-scroll-locked] body {
   }
 }
 
+/* /partners closing: the background crown mark breathes slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  .pt-crown-breathe {
+    animation: pt-crown-breathe 9s ease-in-out infinite;
+  }
+}
+
+@keyframes pt-crown-breathe {
+  0%,
+  100% {
+    opacity: 0.05;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.09;
+    transform: scale(1.035);
+  }
+}
+
 @keyframes hn-scroll-cue {
   0% {
     transform: translateY(-100%);

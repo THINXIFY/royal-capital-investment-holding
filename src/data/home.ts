@@ -20,13 +20,13 @@ export const homeSectionIds = {
 
 export const purposePanels = [
   {
-    numeral: "I",
+    id: "vision",
     label: "Our vision",
     heading: "Building value that endures.",
     body: "To build lasting value from Switzerland through strategic investments, business participation and responsible development in international markets.",
   },
   {
-    numeral: "II",
+    id: "mission",
     label: "Our mission",
     heading: "Investing with clarity and purpose.",
     body: "To identify strong opportunities in business and real estate, evaluate them with discipline and develop them for the long term.",

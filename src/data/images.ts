@@ -163,14 +163,14 @@ const service = (
   source: string,
 ) => photo(`services/${slug}`, 1400, 1000, alt, direction, source);
 
-export const corporateOverviewImage = photo(
-  "home/corporate-overview",
-  1200,
-  1500,
-  "Corner of a contemporary glass and steel office building against a pale sky",
-  "Modern European corporate architecture; glass, stone, refined detailing; natural daylight. Portrait 4:5.",
-  "https://www.pexels.com/photo/modern-glass-office-building-facade-view-29253479/",
-);
+export const corporateOverviewImage: ManagedImage = {
+  src: "/images/home/home-about-img.jpg",
+  width: 667,
+  height: 1000,
+  alt: "Modern waterfront office buildings under a blue sky",
+  direction: "Client-supplied portrait of waterfront architecture.",
+  placeholder: false,
+};
 
 /** HP-10 panoramic boardroom. No people, partner names or logos. */
 export const strategicPartnershipsImage = photo(
@@ -283,45 +283,23 @@ export const heroImage: ManagedImage = {
   placeholder: false,
 };
 
-/** HP-02 mosaic: vertical facade detail (secondary portrait). */
-export const overviewDetailImage = photo(
-  "home/overview-detail",
-  700,
-  1000,
-  "Close view of a facade of slender vertical mullions",
-  "Architectural detail with strong vertical rhythm; daylight. Portrait 7:10.",
-  "https://www.pexels.com/photo/modern-skyscraper-facade-with-vertical-lines-29467541/",
-);
+export const visionImage: ManagedImage = {
+  src: "/images/home/vision-img.jpg",
+  width: 1000,
+  height: 667,
+  alt: "Hand holding a dart above a target beside a laptop",
+  direction: "Client-supplied photograph for the vision panel.",
+  placeholder: false,
+};
 
-/** HP-02 mosaic: interior detail (landscape inset). */
-export const overviewInteriorImage = photo(
-  "home/overview-interior",
-  1200,
-  900,
-  "Concrete staircase with a curved black metal handrail in warm light",
-  "Refined interior detail; concrete, metal, natural light. Landscape 4:3.",
-  "https://www.pexels.com/photo/minimalist-interior-concrete-staircase-with-metal-railings-29452545/",
-);
-
-/** HP-05 vision column: contemporary architecture in daylight. */
-export const visionImage = photo(
-  "home/vision-architecture",
-  1200,
-  900,
-  "Pale stone facade with deep-set glass windows in bright daylight",
-  "Contemporary European corporate architecture; limestone-toned frame, glass, natural daylight. Landscape 4:3.",
-  "https://www.pexels.com/photo/glass-windows-on-modern-building-reflecting-sunlight-7078276/",
-);
-
-/** HP-05 mission column: warm corporate interior. */
-export const missionImage = photo(
-  "home/mission-interior",
-  1200,
-  820,
-  "Corporate lobby with timber slat walls, stone reception counter and warm lighting",
-  "Sophisticated corporate interior; warm natural materials (timber, stone, bronze light). Landscape ≈3:2.",
-  "https://www.pexels.com/photo/modern-office-interior-with-wooden-panel-design-33898343/",
-);
+export const missionImage: ManagedImage = {
+  src: "/images/home/mission-img.jpg",
+  width: 1000,
+  height: 713,
+  alt: "Businessperson gesturing toward a city skyline in a double exposure",
+  direction: "Client-supplied illustration for the mission panel.",
+  placeholder: false,
+};
 
 /** HP-09 narrow panel within the values composition. */
 export const valuesImage = photo(
