@@ -1,53 +1,16 @@
-import Image from "next/image";
-
 import { SectionFx } from "@/components/animation/SectionFx";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { approvedOrganisations } from "@/data/partner-network";
+import { visibleOrganisations } from "@/data/partner-network";
 import {
   partnershipEnquiryHref,
   partnersPageHero as hero,
   partnersPageIds as ids,
 } from "@/data/partners-page";
 
-/** Logo mosaic: approved partner logos only, in white tiles, original colours and proportions. */
-function LogoMosaic() {
-  const logos = approvedOrganisations.filter((o) => o.logo);
-  return (
-    <ul
-      data-fx="stagger"
-      aria-label="Partner organisations"
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4"
-    >
-      {logos.slice(0, 12).map((o) => (
-        <li
-          key={o.slug}
-          className={`grid aspect-[3/2] place-items-center bg-white p-5 shadow-[0_24px_50px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/10 lg:p-6`}
-        >
-          <Image
-            src={o.logo!.src}
-            alt={o.name}
-            width={o.logo!.width}
-            height={o.logo!.height}
-            sizes="160px"
-            className="max-h-12 w-auto max-w-full object-contain"
-          />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/**
- * PT-01 — Hero (navy). A fine architectural grid behind an editorial
- * heading with gold italic emphasis; the copy and actions sit opposite.
- * No photography. Once partner logos are approved, a logo mosaic follows
- * below. No partnership counts or statistics.
- */
 export function PartnersPageHero() {
   const ID = ids.hero;
-  const hasNetwork = approvedOrganisations.length > 0;
-  const hasLogos = approvedOrganisations.some((o) => o.logo);
+  const hasNetwork = visibleOrganisations.length > 0;
   return (
     <section
       id={ID}
@@ -121,11 +84,6 @@ export function PartnersPageHero() {
           data-fx="rule"
           className="mt-14 block h-px w-full bg-white/15 lg:mt-20"
         />
-        {hasLogos ? (
-          <div className="mt-10 lg:mt-14">
-            <LogoMosaic />
-          </div>
-        ) : null}
       </Container>
       <SectionFx targetId={ID} />
     </section>
