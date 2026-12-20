@@ -76,6 +76,7 @@ export function HomeHero() {
               {headline.map((line, i) => (
                 <span
                   key={line.text}
+                  data-hero-scroll="line"
                   className="-mb-[0.1em] block overflow-hidden pb-[0.1em]"
                 >
                   <span

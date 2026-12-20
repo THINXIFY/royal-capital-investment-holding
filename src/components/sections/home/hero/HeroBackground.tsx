@@ -3,7 +3,9 @@ import Image from "next/image";
 import { HeroMorphMedia } from "@/components/animation/HeroMorphMedia";
 import { heroImage } from "@/data/images";
 
+import { HeroAmbient, HeroFilmProgress } from "./HeroCardFx";
 import { HeroParallax } from "./HeroParallax";
+import { FRAME_GAP } from "./heroScrollConfig";
 import { HeroParticles } from "./HeroParticles";
 import { HeroSpotlight } from "./HeroSpotlight";
 import { HeroVideo } from "./HeroVideo";
@@ -38,6 +40,29 @@ const frameSides = [
 export function HeroBackground() {
   return (
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      {/* G — desktop card stage, beneath the film: ambient blur and the horizon. */}
+      <div aria-hidden="true" className="hidden lg:block">
+        <div
+          data-hero-scroll="ambient"
+          className="absolute inset-0 overflow-hidden opacity-0"
+        >
+          <HeroAmbient />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(6_7_11/0.9)_0%,rgb(6_7_11/0.72)_38%,rgb(6_7_11/0.35)_70%,rgb(6_7_11/0.5)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_70%_50%,transparent_40%,rgb(6_7_11/0.7))]" />
+        </div>
+        {/* Placed by HeroScroll on the card's horizontal centre line. */}
+        <div data-hero-scroll="horizon" className="absolute h-0">
+          <span
+            data-hero-scroll="horizon-glow"
+            className="absolute top-0 left-[var(--hz-c)] h-[34rem] w-[64rem] -translate-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(212_191_134/0.16),rgb(161_138_80/0.06)_55%,transparent)] opacity-0"
+          />
+          <span
+            data-hero-scroll="horizon-line"
+            className="absolute inset-x-0 top-0 h-px origin-[var(--hz-c)_50%] scale-x-0 bg-[linear-gradient(90deg,transparent_0,rgb(212_191_134/0.9)_72px,rgb(212_191_134)_50%,rgb(212_191_134/0.5)_100%)] shadow-[0_0_12px_rgb(212_191_134/0.6)]"
+          />
+        </div>
+      </div>
+
       <HeroMorphMedia>
         <div className="absolute inset-0 overflow-hidden">
           <HeroParallax>
@@ -51,15 +76,18 @@ export function HeroBackground() {
                 className="absolute inset-0 overflow-hidden"
               >
                 <div data-hero-anim="photo-zoom" className="absolute inset-0">
-                  <Image
-                    src={heroImage.src}
-                    alt={heroImage.alt}
-                    fill
-                    priority
-                    sizes="100vw"
-                    className="object-cover object-[70%_50%]"
-                  />
-                  <HeroVideo />
+                  {/* Scroll counter-zoom (HeroScroll), separate from the entrance settle. */}
+                  <div data-hero-scroll="film" className="absolute inset-0">
+                    <Image
+                      src={heroImage.src}
+                      alt={heroImage.alt}
+                      fill
+                      priority
+                      sizes="100vw"
+                      className="object-cover object-[70%_50%]"
+                    />
+                    <HeroVideo />
+                  </div>
                 </div>
               </div>
             </div>
@@ -104,6 +132,28 @@ export function HeroBackground() {
               className={`absolute bg-gold/60 ${side}`}
             />
           ))}
+          {/* Caption: film progress below the card. */}
+          <div
+            data-hero-scroll="caption"
+            className="absolute top-full right-0 left-0 mt-3 flex items-center gap-4 opacity-0"
+          >
+            <span className="relative h-px flex-1 bg-white/12">
+              <HeroFilmProgress />
+            </span>
+            <span className="font-serif text-[0.8125rem] text-gold italic">
+              Beyond the horizon
+            </span>
+          </div>
+          {/* A soft light passes across the finished card once. */}
+          <div
+            className="absolute overflow-hidden"
+            style={{ inset: FRAME_GAP }}
+          >
+            <span
+              data-hero-scroll="sheen"
+              className="absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-[linear-gradient(90deg,transparent,rgb(255_244_214/0.22),transparent)] opacity-0"
+            />
+          </div>
         </div>
       </div>
     </div>

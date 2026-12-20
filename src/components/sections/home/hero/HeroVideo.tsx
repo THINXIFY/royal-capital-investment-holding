@@ -3,7 +3,7 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const VIDEO_ID = "home-hero-video";
+export const VIDEO_ID = "home-hero-video";
 /** Set on the <video> while the visitor has paused it, so scrolling back never restarts it. */
 const USER_PAUSED = "userPaused";
 const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";

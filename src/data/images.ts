@@ -279,7 +279,7 @@ export const heroImage: ManagedImage = {
   height: 1080,
   alt: "",
   direction:
-    "First frame of hero-1080.mp4. 16:9, dark field on the left for the headline.",
+    "First frame of hero-1080.mp4 (client meeting-room film, graded and looped forward then back). 16:9; the left is darkened by the hero grade.",
   placeholder: false,
 };
 
