@@ -20,7 +20,7 @@ const HORIZON_LEAD = 180;
  *
  * Desktop (≥1024 × 640, motion allowed): the hero holds while the
  * full-bleed film shrinks into a framed card on the right. Inside the card
- * the film counter-zooms (a window effect), the directional grade lifts, the
+ * the film counter-zooms (a window effect) and pans to centre, the directional grade lifts, the
  * headline lines rise at staggered rates, the gold frame draws side by
  * side and a soft light passes across the finished card. Behind it, a
  * blurred ambient copy of the film fades in and a gold horizon line draws
@@ -51,6 +51,7 @@ export function HeroScroll({ scopeId }: { scopeId: string }) {
     const sides = pickAll("frame");
     const grade = pickAll("grade");
     const film = pick("film");
+    const pan = pick("pan");
     const sheen = pick("sheen");
     const lines = pickAll("line");
     const ambient = pick("ambient");
@@ -147,6 +148,15 @@ export function HeroScroll({ scopeId }: { scopeId: string }) {
             film,
             { scale: 1 },
             { scale: 1.22, duration: 1.15, ease: "power1.inOut" },
+            0,
+          );
+        // The film is offset right of the headline (124% wide, centre at
+        // 62%); as the card forms it pans back so the walkers sit centred.
+        if (pan)
+          tl.fromTo(
+            pan,
+            { xPercent: 0 },
+            { xPercent: -(12 / 1.24), duration: 1, ease: "power2.inOut" },
             0,
           );
         // The grade holds until the card has cleared the headline field.

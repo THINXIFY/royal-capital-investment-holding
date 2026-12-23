@@ -6,9 +6,10 @@
  *   node scripts/generate-globe-dots.mjs
  *
  * Output: flat integer array [lon*10, lat*10, region, ...]. Region codes:
- * 0 none · 1 Europe · 2 North America · 3 Asia-Pacific · 4 Middle East · 5 Africa
- * Region areas are deliberately approximate (bounding rules), used only to
- * highlight a broad market perspective, never specific locations.
+ * 0 none · 1 Europe · 2 USA · 3 Asia-Pacific · 4 Middle East · 5 Africa
+ * Region 2 follows the United States border (Natural Earth 1:110m
+ * countries); the others are deliberately approximate (bounding rules).
+ * Regions highlight a broad market perspective, never specific locations.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -20,14 +21,17 @@ import { feature } from "topojson-client";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const topology = JSON.parse(readFileSync(resolve(root, "node_modules/world-atlas/land-110m.json"), "utf8"));
 const land = feature(topology, topology.objects.land);
+const countries = JSON.parse(readFileSync(resolve(root, "node_modules/world-atlas/countries-110m.json"), "utf8"));
+const usa = feature(countries, countries.objects.countries).features.find((f) => f.id === "840");
+if (!usa) throw new Error("USA geometry not found");
 
 const LAT_STEP = 2.2;
 
 function regionOf(lon, lat) {
+  if (geoContains(usa, [lon, lat])) return 2; // USA
   if (lon >= 34 && lon <= 63 && lat >= 12 && lat <= 42) return 4; // Middle East
   if (lon >= -25 && lon <= 45 && lat >= 35 && lat <= 72) return 1; // Europe
   if (lon >= -20 && lon <= 52 && lat >= -36 && lat < 37.5) return 5; // Africa
-  if (lon >= -170 && lon <= -50 && lat >= 7 && lat <= 84) return 2; // North America (incl. Greenland)
   if ((lon >= 45 && lon <= 180 && lat >= -50 && lat <= 80) || (lon <= -160 && lat >= -50 && lat <= 30)) return 3; // Asia-Pacific
   return 0;
 }

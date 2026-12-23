@@ -45,6 +45,8 @@ export type LegalBlock =
       kind: "details";
       rows: ReadonlyArray<{ label: string; value: string | null }>;
     }
+  /** A downloadable company document (see corporate-documents.ts). */
+  | { kind: "registration-pdf" }
   | {
       kind: "table";
       caption: string;
@@ -184,6 +186,7 @@ const legalNotice: LegalDocument = {
           kind: "details",
           rows: [{ label: l.label, value: l.url }],
         })),
+        { kind: "registration-pdf" },
       ],
     },
     {

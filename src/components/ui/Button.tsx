@@ -78,6 +78,15 @@ function Content({
   );
 }
 
+/** Button styling for elements Button does not render, e.g. a link to a file. */
+export function buttonClassName(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "md",
+) {
+  const v = variants[variant];
+  return cn(base, v.rest, variant === "text" ? "" : sizes[size], v.hover);
+}
+
 /**
  * Rectangular uppercase action. Renders <Link> with `href`, otherwise <button>.
  * An `href` to a route that is not built yet renders a non-interactive,

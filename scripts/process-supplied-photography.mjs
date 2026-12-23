@@ -35,6 +35,34 @@ const list = [
   ["way of thinking - strategy page.jpg", "strategy/supplied/way-of-thinking"],
   ["our-story-large.jpg", "home-new/our-story-large"],
   ["our-story-small.png", "home-new/our-story-small"],
+  ["united-state-of-america.png", "regions/supplied/usa"],
+  ["perspective-real-estate.png", "investments/supplied/real-estate"],
+  ["private-equity-img.png", "investments/supplied/private-equity"],
+  [
+    "commercial-property-img-real-estate.png",
+    "sectors/real-estate/supplied-commercial-property",
+  ],
+  [
+    "infrastructure-development-img.png",
+    "sectors/energy-infrastructure/supplied-infrastructure-development",
+  ],
+  ["precious-metals-img.png", "sectors/precious-metals/supplied-markets"],
+  [
+    "established-business-img.png",
+    "sectors/private-equity/supplied-established-businesses",
+  ],
+  [
+    "business-transformation-img.png",
+    "sectors/private-equity/supplied-business-transformation",
+  ],
+  [
+    "strategic-acq-img.png",
+    "sectors/private-equity/supplied-strategic-acquisitions",
+  ],
+  [
+    "strategic-collaboration-img.png",
+    "sectors/strategic-opportunities/supplied-strategic-collaboration",
+  ],
 ];
 
 const only = process.argv.slice(2);

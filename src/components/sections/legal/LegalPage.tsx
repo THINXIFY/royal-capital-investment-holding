@@ -1,4 +1,5 @@
 import { ArrowRight, FileText } from "lucide-react";
+import { RegistrationPdfButton } from "@/components/documents/RegistrationPdfButton";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 
@@ -146,6 +147,12 @@ function Block({ block }: { block: LegalBlock }) {
             </div>
           ))}
         </dl>
+      );
+    case "registration-pdf":
+      return (
+        <div className="pt-2">
+          <RegistrationPdfButton />
+        </div>
       );
     case "table":
       return (

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/cn";
 
+import { RegistrationPdfButton } from "./RegistrationPdfButton";
 import { RequestDocumentsButton } from "./RequestDocumentsButton";
 
 /** Resting and hover poses of the three sheets, back to front. */
@@ -10,9 +11,10 @@ const sheets = [
 ] as const;
 
 /**
- * Navy invitation to request the private documents: a small stack of sheets
- * that fans out on hover, one sentence and the button. Used on the contact,
- * about and corporate pages. Needs JavaScript, like the dialog it opens.
+ * Navy documents card: a small stack of sheets that fans out on hover, one
+ * sentence, the public company registration PDF and the request for the
+ * private documents. Used on the contact, about and corporate pages. Needs
+ * JavaScript, like the dialog it opens.
  */
 export function DocumentsCard() {
   return (
@@ -50,14 +52,17 @@ export function DocumentsCard() {
       </span>
       <div className="lg:mr-auto">
         <h2 className="font-serif text-[clamp(1.375rem,1.2rem+0.7vw,1.75rem)] leading-tight text-fg">
-          Private <em className="text-accent-display">documents.</em>
+          Company <em className="text-accent-display">documents.</em>
         </h2>
         <p className="mt-2 max-w-[34rem] text-[0.9375rem] leading-relaxed text-fg-muted">
-          Confirm your email address and receive our company documents directly
-          in your inbox.
+          View our company registration, or confirm your email address to
+          receive our private documents directly in your inbox.
         </p>
       </div>
-      <RequestDocumentsButton className="shrink-0 sm:self-start lg:self-auto" />
+      <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:self-start lg:self-auto">
+        <RegistrationPdfButton />
+        <RequestDocumentsButton />
+      </div>
     </div>
   );
 }

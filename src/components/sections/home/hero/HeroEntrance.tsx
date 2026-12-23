@@ -59,26 +59,57 @@ export function HeroEntrance({ scopeId }: { scopeId: string }) {
           { opacity: 1, duration: 0.7, ease: "power2.out" },
           0,
         );
-      // Cinematic plate: a right-to-left mask opens over the facade while the
-      // photograph settles from a slight push-in; copy follows line by line.
+      // "The doors open": the film parts from its centre like double doors
+      // (the walkers' line, right of centre from md), a gold light rides
+      // each edge and warm light blooms through the gap while the film
+      // settles from a push-in; the copy follows line by line.
+      const split = window.matchMedia("(min-width: 768px)").matches ? 62 : 50;
+      const doors = Array.from(
+        hero.querySelectorAll<HTMLElement>('[data-hero-door="edge"]'),
+      );
+      const light = hero.querySelector<HTMLElement>('[data-hero-door="light"]');
+      const OPEN = 2;
+      const OPEN_EASE = "power3.inOut";
       tl.fromTo(
         q("photo"),
-        { opacity: 0, clipPath: "inset(0% 0% 0% 100%)" },
+        { opacity: 1, clipPath: `inset(0% ${100 - split}% 0% ${split}%)` },
         {
           opacity: 1,
           clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.8,
-          ease: "expo.inOut",
+          duration: OPEN,
+          ease: OPEN_EASE,
         },
-        0.05,
+        0.15,
+      );
+      doors.forEach((door, i) =>
+        tl
+          .fromTo(
+            door,
+            { xPercent: 0, opacity: 0 },
+            { xPercent: i === 0 ? -100 : 100, duration: OPEN, ease: OPEN_EASE },
+            0.15,
+          )
+          .to(door, { opacity: 1, duration: 0.35, ease: "power1.out" }, 0.05)
+          .to(door, { opacity: 0, duration: 0.6, ease: "power1.in" }, 1.45),
+      );
+      if (light)
+        tl.fromTo(
+          light,
+          { opacity: 0, scale: 0.55 },
+          { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out" },
+          0.2,
+        ).to(
+          light,
+          { opacity: 0, scale: 1.35, duration: 1.3, ease: "power1.in" },
+          0.9,
+        );
+      tl.fromTo(
+        q("photo-zoom"),
+        // Opacity too: the shared pre-hide rule covers this inner layer.
+        { scale: 1.12, opacity: 1 },
+        { scale: 1, opacity: 1, duration: 2.8, ease: "expo.out" },
+        0.1,
       )
-        .fromTo(
-          q("photo-zoom"),
-          // Opacity too: the shared pre-hide rule covers this inner layer.
-          { scale: 1.12, opacity: 1 },
-          { scale: 1, opacity: 1, duration: 2.8, ease: "expo.out" },
-          0.1,
-        )
         .fromTo(
           q("art"),
           { opacity: 0 },

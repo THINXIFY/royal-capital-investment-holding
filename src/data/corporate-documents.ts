@@ -63,3 +63,16 @@ export const corporateDocuments: CorporateDocument[] = [];
 export function getPublishedDocuments(): CorporateDocument[] {
   return corporateDocuments.filter((d) => d.status === "approved");
 }
+
+/**
+ * Company registration dossier (Moneyhouse "Firmendossier", 23 December
+ * 2026), supplied by the client for the "Company Registration PDF" buttons
+ * on the about, contact, corporate and Impressum pages. Only the register
+ * extract issued by the commercial register office is legally binding.
+ */
+export const registrationDocument = {
+  label: "Company Registration PDF",
+  file: "/documents/corporate/royal-capital-company-registration.pdf",
+  format: "PDF",
+  sizeBytes: 103080,
+} as const;

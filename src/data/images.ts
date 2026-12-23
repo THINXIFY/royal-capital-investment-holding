@@ -183,11 +183,12 @@ export const strategicPartnershipsImage = photo(
 );
 
 export const sectorImages: Record<InvestmentSectorSlug, ManagedImage> = {
-  "real-estate": sector(
-    "real-estate",
-    "Pale stone office facade with tall glass windows rising against a soft sky",
-    "Premium commercial architecture; stone and glass, daylight. Portrait 4:5.",
-    "https://www.pexels.com/photo/facade-of-a-modern-office-building-19248667/",
+  "real-estate": supplied(
+    "investments/supplied/real-estate",
+    500,
+    600,
+    "Handshake over a desk with a model house and signed documents",
+    "Client-supplied photograph. Portrait 5:6.",
   ),
   "energy-infrastructure": sector(
     "energy-infrastructure",
@@ -209,11 +210,12 @@ export const sectorImages: Record<InvestmentSectorSlug, ManagedImage> = {
     "Open-pit mine; no bullion, coins or jewellery (client instruction). Portrait 4:5.",
     "https://www.pexels.com/photo/mining-excavation-on-a-mountain-2892618/",
   ),
-  "private-equity": sector(
-    "private-equity",
-    "Boardroom with a long table, timber ceiling and daylight through blinds",
-    "Sophisticated corporate meeting room; no identifiable people or logos. Portrait 4:5.",
-    "https://www.pexels.com/photo/modern-conference-room-with-minimalist-design-33827323/",
+  "private-equity": supplied(
+    "investments/supplied/private-equity",
+    500,
+    600,
+    "Hands stacking letter blocks that spell Equity",
+    "Client-supplied photograph. Portrait 5:6.",
   ),
   "strategic-opportunities": sector(
     "strategic-opportunities",
@@ -275,11 +277,11 @@ export const serviceImages: Record<ServiceSlug, ManagedImage> = {
  */
 export const heroImage: ManagedImage = {
   src: "/images/home/hero-video-poster.jpg",
-  width: 1920,
-  height: 1080,
+  width: 1280,
+  height: 720,
   alt: "",
   direction:
-    "First frame of hero-1080.mp4 (client meeting-room film, graded and looped forward then back). 16:9; the left is darkened by the hero grade.",
+    "First frame of hero-office-720.mp4 (client film: four executives walk into the Royal Capital office; graded, looped with a one-second dissolve). Source in assets/video. 16:9; the left is darkened by the hero grade.",
   placeholder: false,
 };
 
@@ -379,11 +381,12 @@ export const regionImages: Record<1 | 2 | 3 | 4 | 5, ManagedImage> = {
     "European financial district, wide view. 10:7.",
     "https://www.pexels.com/photo/cityscape-of-frankfurt-in-autumn-19083573/",
   ),
-  2: region(
-    "north-america",
-    "Downtown Toronto towers in warm evening light",
-    "North American commercial skyline at dusk. 10:7.",
-    "https://www.pexels.com/photo/a-city-skyline-with-buildings-and-trees-in-the-foreground-27365472/",
+  2: supplied(
+    "regions/supplied/usa",
+    400,
+    300,
+    "The United States Capitol in Washington, D.C., beneath summer clouds",
+    "Client-supplied photograph. 4:3.",
   ),
   3: region(
     "asia-pacific",
@@ -736,11 +739,12 @@ export const sectorDetailImages: Record<
       true,
     ),
     focus: [
-      sd(
-        "real-estate",
-        "focus-1",
-        "Low sun reflected across the facade of a modern office building",
-        "sunlight-reflecting-in-office-building-facade-17881785/",
+      supplied(
+        "sectors/real-estate/supplied-commercial-property",
+        400,
+        300,
+        "Residential and commercial towers beside a landscaped park under a blue sky",
+        "Client-supplied photograph. 4:3.",
       ),
       sd(
         "real-estate",
@@ -789,11 +793,12 @@ export const sectorDetailImages: Record<
         "Transmission lines and insulators against a dusk sky",
         "high-voltage-power-lines-at-sunset-28912010/",
       ),
-      sd(
-        "energy-infrastructure",
-        "focus-4",
-        "Water released through the spillway of a large hydroelectric dam",
-        "dam-on-river-itaipu-dam-parana-paraguay-19774993/",
+      supplied(
+        "sectors/energy-infrastructure/supplied-infrastructure-development",
+        400,
+        300,
+        "Two engineers in hard hats and high-visibility vests reviewing a construction site",
+        "Client-supplied photograph. 4:3.",
       ),
     ],
   },
@@ -847,11 +852,12 @@ export const sectorDetailImages: Record<
         "Two heavy steel vault doors set in a brick wall",
         "steel-heavy-doors-of-vault-19882101/",
       ),
-      sd(
-        "precious-metals",
-        "markets",
-        "Neoclassical building with a row of stone columns under a clear sky",
-        "classic-architecture-of-neoclassical-building-32114327/",
+      supplied(
+        "sectors/precious-metals/supplied-markets",
+        400,
+        300,
+        "Gold and silver jewellery passed from one open hand to another",
+        "Client-supplied photograph. 4:3.",
       ),
       sd(
         "precious-metals",
@@ -876,11 +882,12 @@ export const sectorDetailImages: Record<
       true,
     ),
     focus: [
-      sd(
-        "private-equity",
-        "focus-1",
-        "Rows of industrial looms on a factory floor",
-        "people-working-in-factory-18293962/",
+      supplied(
+        "sectors/private-equity/supplied-established-businesses",
+        400,
+        300,
+        "Business handshake in front of glass office towers",
+        "Client-supplied photograph. 4:3.",
       ),
       sd(
         "private-equity",
@@ -888,17 +895,19 @@ export const sectorDetailImages: Record<
         "Open-plan office with workstations and planting",
         "modern-open-office-space-with-workspace-cubicles-36631701/",
       ),
-      sd(
-        "private-equity",
-        "focus-3",
-        "Interior of a period building stripped back for renovation",
-        "interior-of-a-building-during-renovations-4756490/",
+      supplied(
+        "sectors/private-equity/supplied-business-transformation",
+        400,
+        300,
+        "Hand placing a block labelled Business Transformation among blocks reading Changing, Strategy, Options, Improving, Process and Modernize",
+        "Client-supplied photograph. 4:3.",
       ),
-      sd(
-        "private-equity",
-        "focus-4",
-        "Executives in discussion around a boardroom table",
-        "businesspeople-at-conference-in-boardroom-6949494/",
+      supplied(
+        "sectors/private-equity/supplied-strategic-acquisitions",
+        400,
+        300,
+        "Gavel beside a red folder titled Mergers & Acquisitions",
+        "Client-supplied photograph. 4:3.",
       ),
     ],
   },
@@ -924,11 +933,12 @@ export const sectorDetailImages: Record<
         "Offshore platform and a tanker on a calm sea",
         "offshore-oil-rig-and-container-ship-at-sea-35624822/",
       ),
-      sd(
-        "strategic-opportunities",
-        "focus-4",
-        "Team reviewing charts and documents around a white table, seen from above",
-        "overhead-shot-of-people-in-a-meeting-7688330/",
+      supplied(
+        "sectors/strategic-opportunities/supplied-strategic-collaboration",
+        400,
+        300,
+        "Colleagues working together on plans spread across a table",
+        "Client-supplied photograph. 4:3.",
       ),
     ],
   },

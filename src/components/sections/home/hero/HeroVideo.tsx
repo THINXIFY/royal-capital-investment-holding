@@ -38,8 +38,8 @@ export function HeroVideo() {
     };
     video.addEventListener("playing", onPlaying);
     video.src = window.matchMedia("(min-width: 768px)").matches
-      ? "/video/hero-1080.mp4"
-      : "/video/hero-540.mp4";
+      ? "/video/hero-office-720.mp4"
+      : "/video/hero-office-540.mp4";
     const io = new IntersectionObserver(([entry]) => {
       onScreen = Boolean(entry?.isIntersecting);
       sync();
@@ -68,7 +68,7 @@ export function HeroVideo() {
       disablePictureInPicture
       aria-hidden="true"
       tabIndex={-1}
-      className="absolute inset-0 size-full object-cover object-[70%_50%] opacity-0 transition-opacity duration-700"
+      className="absolute inset-0 size-full object-cover object-[50%_45%] opacity-0 transition-opacity duration-700"
     />
   );
 }

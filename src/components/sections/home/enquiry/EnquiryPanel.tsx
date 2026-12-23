@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import {
   useActionState,
@@ -15,7 +14,6 @@ import {
 import { submitEnquiry } from "@/app/actions/enquiry";
 import { contactForm } from "@/data/contact";
 import { enquiryCategories, type EnquiryCategory } from "@/data/home";
-import { enquiryImage } from "@/data/images";
 import {
   ENQUIRY_ATTR,
   enquiryFields,
@@ -41,25 +39,24 @@ const emptyValues: Values = {
   message: "",
 };
 
-const enquirySteps = [
-  "Select the category that best matches your enquiry.",
-  "Add a clear subject and the relevant context.",
-  "Leave the details we should use to reply.",
-] as const;
-
 const isCategory = (v: string | null | undefined): v is EnquiryCategory =>
   enquiryCategories.some((c) => c.value === v);
 
 /**
- * HP-12 interactive core: one joined card. A navy category directory (left)
- * and the enquiry form (right) share one category state. Field values live in one controlled
- * record, so switching category never clears what was typed.
+ * HP-12 interactive core, on the section's navy stage: the opening, a
+ * category directory and contact details (left), and the enquiry form in a
+ * white card (right). Directory and form share one category state (sent via
+ * a hidden field). Field values live in one controlled record, so switching
+ * category never clears what was typed.
  */
 export function EnquiryPanel({
+  intro,
   aside,
   deliveryAvailable,
   privacyHref,
 }: {
+  /** Section opening, shown above the categories in the left column. */
+  intro?: ReactNode;
   aside?: ReactNode;
   deliveryAvailable: boolean;
   /** Privacy policy route, once published. */
@@ -116,13 +113,6 @@ export function EnquiryPanel({
     if (state.status !== "idle") statusRef.current?.focus();
   }, [state]);
 
-  // React resets the form after an action; keep the chosen category in the DOM select.
-  useEffect(() => {
-    const select = formRef.current?.elements.namedItem("category");
-    if (select instanceof HTMLSelectElement && select.value !== category)
-      select.value = category;
-  }, [state, category]);
-
   const validateField = (field: EnquiryField, next: Values = values) => {
     const result = enquirySchema.safeParse({ ...next, category });
     const message = result.success
@@ -159,16 +149,14 @@ export function EnquiryPanel({
       optional?: boolean;
       autoComplete?: string;
       wide?: boolean;
+      placeholder?: string;
     } = {},
   ) => {
     const id = `${uid}-${name}`;
     const error = errors[name];
     return (
       <div className={cn("group/field", opts.wide && "sm:col-span-2")}>
-        <label
-          htmlFor={id}
-          className="text-[0.6875rem] font-medium tracking-[0.16em] text-fg-muted uppercase"
-        >
+        <label htmlFor={id} className={labelClass}>
           {label}
           {opts.optional ? (
             <span className="ml-1.5 tracking-normal normal-case">
@@ -181,6 +169,7 @@ export function EnquiryPanel({
           name={name}
           type={opts.type ?? "text"}
           autoComplete={opts.autoComplete}
+          placeholder={opts.placeholder}
           required={!opts.optional}
           value={values[name]}
           onChange={(e) => update(name, e.target.value)}
@@ -204,136 +193,109 @@ export function EnquiryPanel({
         : "border-error text-error";
 
   return (
-    <div
-      data-fx="reveal"
-      className="grid overflow-hidden border border-line bg-white shadow-[0_40px_80px_-48px_rgb(9_27_51/0.35)] lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]"
-    >
-      {/* Left: navy category directory (shares state with the form). */}
+    <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-(--grid-gap) lg:gap-y-0">
+      {/* Left: opening, category directory (shares state with the form), contact. */}
+      <div className="flex min-w-0 flex-col lg:col-span-5 lg:pr-6">
+        {intro}
+        <p
+          id={`${uid}-cats`}
+          data-fx="reveal"
+          className="mt-10 text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase lg:mt-12"
+        >
+          Choose a subject
+        </p>
+        <ul
+          aria-labelledby={`${uid}-cats`}
+          data-fx="stagger"
+          className="mt-4 border-t border-line"
+        >
+          {enquiryCategories.map((c, i) => {
+            const selected = c.value === category;
+            return (
+              <li key={c.value} className="border-b border-line">
+                <button
+                  type="button"
+                  aria-pressed={selected}
+                  aria-controls={`${uid}-form`}
+                  onClick={() => setCategory(c.value)}
+                  className={cn(
+                    "group/cat relative flex min-h-12 w-full items-center gap-5 py-2.5 pr-3 text-left transition-colors duration-300",
+                    selected
+                      ? "bg-white/[0.06] text-fg"
+                      : "text-fg-muted hover:bg-white/[0.03] hover:text-fg",
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute top-0 -bottom-px left-0 w-0.5 origin-top bg-gold transition-transform duration-500 ease-(--ease-editorial)",
+                      selected ? "scale-y-100" : "scale-y-0",
+                    )}
+                  />
+                  <span className="w-8 pl-4 font-serif text-[0.8125rem] text-accent italic tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={cn(
+                      "font-serif text-[1.0625rem] leading-snug transition-[padding] duration-500 ease-(--ease-editorial)",
+                      selected ? "pl-1" : "group-hover/cat:pl-1",
+                    )}
+                  >
+                    {c.label}
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    strokeWidth={1.25}
+                    className={cn(
+                      "ml-auto size-4 shrink-0 text-accent transition-all duration-300",
+                      selected
+                        ? "translate-x-0 opacity-100"
+                        : "-translate-x-1 opacity-0 group-hover/cat:opacity-60",
+                    )}
+                  />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Right: the form, in a white card with a gold edge and corner marks. */}
       <div
-        data-tone="navy"
-        className="relative min-w-0 overflow-hidden bg-navy px-6 pt-10 pb-9 sm:px-10 lg:px-11 lg:pt-12 lg:pb-11"
+        data-tone="light"
+        data-fx="reveal"
+        data-fx-delay="0.1"
+        className="relative min-w-0 self-start bg-white px-6 pt-8 pb-7 shadow-[0_40px_90px_-40px_rgb(0_0_0/0.55)] sm:px-9 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:px-11 lg:pt-10 lg:pb-9"
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_60%_at_0%_100%,rgb(154_123_68/0.14),transparent_70%)]"
+          className="absolute inset-x-0 top-0 h-0.5 bg-[linear-gradient(90deg,var(--color-gold),color-mix(in_oklab,var(--color-gold)_30%,transparent))]"
         />
-        <div className="relative flex h-full flex-col">
-          <p
-            id={`${uid}-cats`}
-            className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase"
-          >
-            Enquiry categories
-          </p>
-          <p className="mt-3 max-w-[22rem] text-small text-fg-muted">
-            Choose the subject that best describes your enquiry; the form adapts
-            to it.
-          </p>
-          <ul
-            aria-labelledby={`${uid}-cats`}
-            className="mt-8 border-t border-line"
-          >
-            {enquiryCategories.map((c, i) => {
-              const selected = c.value === category;
-              return (
-                <li key={c.value} className="border-b border-line">
-                  <button
-                    type="button"
-                    aria-pressed={selected}
-                    aria-controls={`${uid}-form`}
-                    onClick={() => setCategory(c.value)}
-                    className={cn(
-                      "group/cat relative flex min-h-13 w-full items-center gap-5 py-3.5 pr-3 text-left transition-colors duration-300",
-                      selected
-                        ? "bg-white/[0.06] text-fg"
-                        : "text-fg-muted hover:bg-white/[0.03] hover:text-fg",
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "absolute top-0 -bottom-px left-0 w-0.5 origin-top bg-gold transition-transform duration-500 ease-(--ease-editorial)",
-                        selected ? "scale-y-100" : "scale-y-0",
-                      )}
-                    />
-                    <span className="w-8 pl-4 font-serif text-[0.8125rem] text-accent italic tabular-nums">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={cn(
-                        "font-serif text-[1.0625rem] leading-snug transition-[padding] duration-500 ease-(--ease-editorial)",
-                        selected ? "pl-1" : "group-hover/cat:pl-1",
-                      )}
-                    >
-                      {c.label}
-                    </span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      strokeWidth={1.25}
-                      className={cn(
-                        "ml-auto size-4 shrink-0 text-accent transition-all duration-300",
-                        selected
-                          ? "translate-x-0 opacity-100"
-                          : "-translate-x-1 opacity-0 group-hover/cat:opacity-60",
-                      )}
-                    />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="mt-auto pt-10">
-            {/* Small architectural inset (decorative). */}
-            <div
-              aria-hidden="true"
-              className="relative mb-9 hidden aspect-[16/10] overflow-hidden lg:block"
-              style={{
-                clipPath:
-                  "polygon(0 0, 88% 0, 88% 22%, 100% 22%, 100% 100%, 0 100%)",
-              }}
-            >
-              <Image
-                src={enquiryImage.src}
-                alt=""
-                fill
-                sizes="22rem"
-                className="object-cover"
-              />
-              <span className="absolute inset-0 bg-navy/25" />
-            </div>
-            <p className="text-[0.6875rem] font-medium tracking-[0.16em] text-fg-muted uppercase">
-              How to enquire
-            </p>
-            <ol className="mt-5 grid gap-4">
-              {enquirySteps.map((step, i) => (
-                <li key={step} className="flex gap-4 text-small text-fg-muted">
-                  <span
-                    aria-hidden="true"
-                    className="flex size-6 shrink-0 items-center justify-center rounded-full border border-gold/50 font-serif text-[0.75rem] text-accent italic"
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="pt-0.5">{step}</span>
-                </li>
-              ))}
-            </ol>
-            {aside}
-          </div>
-        </div>
-      </div>
+        {[
+          "-top-1 -left-1",
+          "-top-1 -right-1",
+          "-bottom-1 -right-1",
+          "-bottom-1 -left-1",
+        ].map((pos) => (
+          <span
+            key={pos}
+            aria-hidden="true"
+            className={`absolute size-2 rotate-45 border border-gold bg-navy ${pos}`}
+          />
+        ))}
 
-      {/* Right: form */}
-      <div className="relative min-w-0 px-6 pt-10 pb-9 sm:px-10 lg:px-14 lg:pt-12 lg:pb-12">
         <div
           key={category}
           className="motion-safe:animate-[panel-in_0.5s_var(--ease-editorial)_both]"
         >
-          <p className="text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
+          <p className="flex items-center gap-3 text-[0.6875rem] font-medium tracking-[0.16em] text-accent uppercase">
+            <span aria-hidden="true" className="h-px w-8 bg-gold" />
             {active.label}
           </p>
           <h3 aria-live="polite" className="mt-3 font-serif text-h3 text-fg">
             {active.heading}
           </h3>
-          <p className="mt-3 max-w-[34rem] text-body text-fg-muted">
+          <p className="mt-2 max-w-[34rem] text-small text-fg-muted">
             {active.guidance}
           </p>
         </div>
@@ -347,66 +309,49 @@ export function EnquiryPanel({
           aria-describedby={
             deliveryAvailable ? undefined : `${uid}-unavailable`
           }
-          className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2"
+          className="mt-7 grid gap-x-5 gap-y-4 sm:grid-cols-2"
         >
-          {field("name", "Full name", { autoComplete: "name" })}
+          <input type="hidden" name="category" value={category} />
+          {field("name", "Full name", {
+            autoComplete: "name",
+            placeholder: "Your full name",
+          })}
+          {field("email", "Email", {
+            type: "email",
+            autoComplete: "email",
+            placeholder: "name@company.com",
+          })}
           {field("company", "Company / organisation", {
             optional: true,
             autoComplete: "organization",
+            placeholder: "Company name",
           })}
-          {field("email", "Email", { type: "email", autoComplete: "email" })}
           {field("telephone", "Telephone", {
             type: "tel",
             optional: true,
             autoComplete: "tel",
+            placeholder: "+41 …",
           })}
           {field("country", "Country / region", {
             optional: true,
             autoComplete: "country-name",
+            placeholder: "e.g. Switzerland",
+          })}
+          {field("subject", "Subject", {
+            optional: true,
+            placeholder: "A short summary",
           })}
 
-          <div>
-            <label
-              htmlFor={`${uid}-category`}
-              className="text-[0.6875rem] font-medium tracking-[0.16em] text-fg-muted uppercase"
-            >
-              Enquiry category
-            </label>
-            <select
-              id={`${uid}-category`}
-              name="category"
-              value={category}
-              onChange={(e) =>
-                isCategory(e.target.value) && setCategory(e.target.value)
-              }
-              className={cn(
-                inputClass,
-                "cursor-pointer appearance-none bg-[length:10px] bg-[right_2px_center] bg-no-repeat pr-6",
-                chevron,
-              )}
-            >
-              {enquiryCategories.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {field("subject", "Subject", { wide: true, optional: true })}
-
           <div className="sm:col-span-2">
-            <label
-              htmlFor={`${uid}-message`}
-              className="text-[0.6875rem] font-medium tracking-[0.16em] text-fg-muted uppercase"
-            >
+            <label htmlFor={`${uid}-message`} className={labelClass}>
               Message
             </label>
             <textarea
               id={`${uid}-message`}
               name="message"
               required
-              rows={5}
+              rows={4}
+              placeholder="Tell us about your enquiry and any relevant context."
               value={values.message}
               onChange={(e) => update("message", e.target.value)}
               onBlur={() =>
@@ -449,10 +394,19 @@ export function EnquiryPanel({
             defaultValue=""
           />
 
-          <div className="flex flex-col gap-5 pt-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-2 flex flex-col gap-5 border-t border-line pt-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
             {deliveryAvailable ? (
-              <p className="text-[0.75rem] leading-relaxed text-fg-muted">
-                All fields are required unless marked optional.
+              <p className="max-w-[22rem] text-[0.75rem] leading-relaxed text-fg-muted">
+                All fields are required unless marked optional.{" "}
+                {contactForm.privacy}{" "}
+                {privacyHref ? (
+                  <Link
+                    href={privacyHref}
+                    className="text-fg underline underline-offset-4 hover:text-accent"
+                  >
+                    Privacy policy
+                  </Link>
+                ) : null}
               </p>
             ) : (
               <p
@@ -466,28 +420,20 @@ export function EnquiryPanel({
             <button
               type="submit"
               disabled={!deliveryAvailable || pending}
-              className="group/btn inline-flex min-h-14 shrink-0 items-center justify-center gap-3 rounded-xs border border-navy bg-navy px-9 text-[0.75rem] font-medium tracking-button text-white uppercase transition-colors duration-300 hover:bg-obsidian disabled:cursor-not-allowed disabled:border-silver disabled:bg-silver disabled:text-slate-deep"
+              className="group/btn relative inline-flex min-h-13 shrink-0 items-center justify-center gap-3 overflow-hidden rounded-xs bg-navy px-8 text-[0.75rem] font-medium tracking-button text-white uppercase transition-colors duration-300 hover:bg-obsidian disabled:cursor-not-allowed disabled:bg-silver disabled:text-slate-deep"
             >
-              {pending ? "Sending…" : "Submit enquiry"}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-500 ease-(--ease-editorial) group-hover/btn:scale-x-100"
+              />
+              {pending ? "Sending…" : "Send enquiry"}
               <ArrowRight
                 aria-hidden="true"
                 strokeWidth={1.25}
-                className="size-4 transition-transform duration-300 group-hover/btn:translate-x-1"
+                className="size-4 text-gold transition-transform duration-300 group-hover/btn:translate-x-1"
               />
             </button>
           </div>
-
-          <p className="text-[0.75rem] leading-relaxed text-fg-muted sm:col-span-2">
-            {contactForm.privacy}{" "}
-            {privacyHref ? (
-              <Link
-                href={privacyHref}
-                className="text-fg underline underline-offset-4 hover:text-accent"
-              >
-                Read our privacy policy
-              </Link>
-            ) : null}
-          </p>
 
           <p
             ref={statusRef}
@@ -503,15 +449,22 @@ export function EnquiryPanel({
           </p>
         </form>
       </div>
+
+      {/* Contact details: below the directory on desktop, after the form on phones. */}
+      {aside ? (
+        <div className="min-w-0 lg:col-span-5 lg:row-start-2 lg:pr-6">
+          {aside}
+        </div>
+      ) : null}
     </div>
   );
 }
 
-const inputClass =
-  "mt-1.5 block w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-2.5 text-body text-fg transition-[border-color,box-shadow] duration-300 placeholder:text-fg-muted focus:border-gold-deep focus:shadow-[0_1px_0_0_var(--color-gold-deep)] focus:outline-none aria-invalid:shadow-[0_1px_0_0_var(--color-error)]";
+const labelClass =
+  "text-[0.6875rem] font-medium tracking-[0.14em] text-fg uppercase";
 
-const chevron =
-  "bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237a6638' stroke-width='1.2'/%3E%3C/svg%3E\")]";
+const inputClass =
+  "mt-2 block w-full rounded-xs border border-line bg-porcelain/70 px-4 py-2.5 text-body text-fg transition-[border-color,background-color,box-shadow] duration-300 placeholder:text-fg-muted/70 hover:border-line-strong focus:border-gold-deep focus:bg-white focus:shadow-[0_0_0_3px_rgb(161_138_80/0.18)] focus:outline-none aria-invalid:border-error";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (

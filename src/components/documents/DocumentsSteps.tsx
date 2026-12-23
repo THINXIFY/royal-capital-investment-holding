@@ -402,8 +402,8 @@ export function SentStep({
           <strong className="font-medium [overflow-wrap:anywhere] text-fg">
             {email.trim()}
           </strong>
-          . Please check your inbox, and your spam folder if you cannot find
-          the email.
+          . Please check your inbox, and your spam folder if you cannot find the
+          email.
         </p>
       )}
       <Button onClick={onClose} className={cn(actionClass, "mt-8")}>

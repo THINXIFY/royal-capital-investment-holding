@@ -78,17 +78,45 @@ export function HeroBackground() {
                 <div data-hero-anim="photo-zoom" className="absolute inset-0">
                   {/* Scroll counter-zoom (HeroScroll), separate from the entrance settle. */}
                   <div data-hero-scroll="film" className="absolute inset-0">
-                    <Image
-                      src={heroImage.src}
-                      alt={heroImage.alt}
-                      fill
-                      priority
-                      sizes="100vw"
-                      className="object-cover object-[70%_50%]"
-                    />
-                    <HeroVideo />
+                    {/* md+: the film is wider than the hero so its centre (the
+                        executives walking in) sits right of the headline;
+                        HeroScroll pans it back to centre inside the card. */}
+                    <div
+                      data-hero-scroll="pan"
+                      className="absolute inset-y-0 left-0 w-full md:w-[124%]"
+                    >
+                      <Image
+                        src={heroImage.src}
+                        alt={heroImage.alt}
+                        fill
+                        priority
+                        sizes="(min-width: 768px) 124vw, 100vw"
+                        className="object-cover object-[50%_45%]"
+                      />
+                      <HeroVideo />
+                    </div>
                   </div>
                 </div>
+              </div>
+              {/* Entrance: the film opens from the centre like double doors;
+                  a gold light rides each edge and warm light blooms through. */}
+              <div aria-hidden="true" className="absolute inset-0">
+                <span
+                  data-hero-door="light"
+                  className="absolute inset-0 bg-[radial-gradient(42%_60%_at_50%_45%,rgb(255_232_184/0.42),rgb(212_191_134/0.12)_55%,transparent_80%)] opacity-0 md:bg-[radial-gradient(32%_60%_at_62%_45%,rgb(255_232_184/0.42),rgb(212_191_134/0.12)_55%,transparent_80%)]"
+                />
+                <span
+                  data-hero-door="edge"
+                  className="absolute inset-y-0 right-1/2 w-1/2 opacity-0 md:right-[38%] md:w-[62%]"
+                >
+                  <span className="absolute inset-y-0 right-0 w-px bg-[rgb(232_214_166)] shadow-[0_0_18px_3px_rgb(212_191_134/0.55)]" />
+                </span>
+                <span
+                  data-hero-door="edge"
+                  className="absolute inset-y-0 left-1/2 w-1/2 opacity-0 md:left-[62%] md:w-[38%]"
+                >
+                  <span className="absolute inset-y-0 left-0 w-px bg-[rgb(232_214_166)] shadow-[0_0_18px_3px_rgb(212_191_134/0.55)]" />
+                </span>
               </div>
             </div>
           </HeroParallax>

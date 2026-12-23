@@ -24,12 +24,18 @@ export const purposePanels = [
     label: "Our vision",
     heading: "Building value that endures.",
     body: "To build lasting value from Switzerland through strategic investments, business participation and responsible development in international markets.",
+    keywords: [
+      "Strategic investments",
+      "Business participation",
+      "Responsible development",
+    ],
   },
   {
     id: "mission",
     label: "Our mission",
     heading: "Investing with clarity and purpose.",
     body: "To identify strong opportunities in business and real estate, evaluate them with discipline and develop them for the long term.",
+    keywords: ["Identify", "Evaluate", "Develop"],
   },
 ] as const;
 
@@ -151,7 +157,7 @@ export const regions: readonly Region[] = [
   },
   {
     code: 2,
-    name: "North America",
+    name: "USA",
     body: "Enterprise, innovation, real estate and privately held businesses.",
     center: [-98, 42],
   },
