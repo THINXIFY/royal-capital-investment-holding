@@ -226,15 +226,9 @@ export function ApproachNavigator({
                 className="grid w-[calc(100%+5rem)] shrink-0 gap-8 pr-20 lg:grid-cols-12 lg:items-center lg:gap-(--grid-gap)"
               >
                 <div className="relative lg:col-span-5">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-16 -left-2 font-serif text-[9rem] leading-none text-navy/[0.06] italic select-none md:text-[12rem]"
-                  >
-                    {s.number}
-                  </span>
                   <div className="relative">
                     <p className="text-micro tracking-micro font-medium text-accent uppercase">
-                      Stage {s.number} / 0{N}
+                      Stage {s.number} / {String(N).padStart(2, "0")}
                     </p>
                     <h3 className="mt-4 font-serif text-[clamp(1.875rem,1.4rem+1.6vw,2.75rem)] leading-[1.1] text-fg">
                       {s.title}
@@ -294,7 +288,8 @@ export function ApproachNavigator({
           className="ml-2 font-serif text-[0.9375rem] text-accent italic tabular-nums"
           aria-hidden="true"
         >
-          {stages[active]!.number} <span className="text-fg-muted">/ 0{N}</span>
+          {stages[active]!.number}{" "}
+          <span className="text-fg-muted">/ {String(N).padStart(2, "0")}</span>
         </span>
         {pinned ? (
           <span className="ml-auto text-[0.6875rem] tracking-[0.16em] text-fg-muted uppercase">

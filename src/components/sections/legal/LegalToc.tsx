@@ -55,14 +55,6 @@ export function LegalToc({
                 on ? "text-fg" : "text-fg-muted hover:text-fg",
               )}
             >
-              <span
-                className={cn(
-                  "w-5 shrink-0 font-serif text-[0.8125rem] italic tabular-nums transition-colors",
-                  on ? "text-accent" : "text-fg-muted",
-                )}
-              >
-                {item.number}
-              </span>
               {item.title}
             </a>
           </li>

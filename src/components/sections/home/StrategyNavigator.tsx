@@ -328,15 +328,12 @@ export function StrategyNavigator({
                     Focus
                   </m.p>
                   <ul className="mt-4 grid gap-x-6 sm:grid-cols-3">
-                    {stage.focus.map((f, fi) => (
+                    {stage.focus.map((f) => (
                       <m.li
                         key={f}
                         variants={item}
                         className="border-t border-gold/35 pt-4 pb-3"
                       >
-                        <span className="block font-sans text-[0.625rem] font-medium tracking-[0.2em] text-gold tabular-nums">
-                          {String(fi + 1).padStart(2, "0")}
-                        </span>
                         <span className="mt-2 block font-serif text-[1.0625rem] leading-snug text-white md:text-[1.125rem]">
                           {f}
                         </span>

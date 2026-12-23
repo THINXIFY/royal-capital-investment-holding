@@ -209,7 +209,7 @@ export function EnquiryPanel({
           data-fx="stagger"
           className="mt-4 border-t border-line"
         >
-          {enquiryCategories.map((c, i) => {
+          {enquiryCategories.map((c) => {
             const selected = c.value === category;
             return (
               <li key={c.value} className="border-b border-line">
@@ -232,9 +232,10 @@ export function EnquiryPanel({
                       selected ? "scale-y-100" : "scale-y-0",
                     )}
                   />
-                  <span className="w-8 pl-4 font-serif text-[0.8125rem] text-accent italic tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rotate-45 bg-gold"
+                  />
                   <span
                     className={cn(
                       "font-serif text-[1.0625rem] leading-snug transition-[padding] duration-500 ease-(--ease-editorial)",

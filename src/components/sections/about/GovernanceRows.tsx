@@ -37,9 +37,10 @@ export function GovernanceRows({
                 onClick={() => setOpen(expanded ? null : i)}
                 className="group/row flex min-h-[4.5rem] w-full items-center gap-5 py-4 text-left md:gap-8"
               >
-                <span className="w-8 font-serif text-[0.9375rem] text-accent italic tabular-nums">
-                  {item.number}
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 rotate-45 bg-gold"
+                />
                 <span
                   className={cn(
                     "font-serif text-[1.375rem] leading-tight transition-colors duration-300 md:text-[1.625rem]",

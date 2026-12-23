@@ -431,12 +431,6 @@ function MegaPanel({
                     onClick={onNavigate}
                     className="group/link flex items-center gap-4 border-b border-line/70 py-3 hover:border-gold/60 focus-visible:border-gold/60"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-5 font-sans text-[0.6875rem] text-accent tabular-nums"
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <span className="font-serif text-[1rem] leading-snug text-fg transition-[color,translate] duration-300 group-hover/link:translate-x-1 group-hover/link:text-accent">
                       {child.label}
                     </span>

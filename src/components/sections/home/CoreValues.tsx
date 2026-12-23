@@ -81,9 +81,6 @@ export function CoreValues() {
                       : "w-0 group-hover/value:w-full",
                   )}
                 />
-                <span className="font-serif text-[0.8125rem] text-accent italic tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <h3
                   className={cn(
                     "mt-4 font-serif leading-snug text-fg",

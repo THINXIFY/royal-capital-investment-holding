@@ -15,8 +15,6 @@ import { PageHeroFx } from "../page/PageHeroFx";
  */
 export function SectorHero({
   id,
-  number,
-  total,
   title,
   intro,
   image,
@@ -75,7 +73,7 @@ export function SectorHero({
               className="flex items-center gap-4 text-micro tracking-micro font-medium text-gold uppercase"
             >
               <span aria-hidden="true" className="h-px w-10 bg-gold" />
-              {number ? `${label} / ${number}` : label}
+              {label}
             </p>
             <h1
               id={`${id}-title`}
@@ -94,21 +92,6 @@ export function SectorHero({
               {intro}
             </p>
           </div>
-
-          {number && total ? (
-            <p
-              data-page-hero="index"
-              aria-hidden="true"
-              className="hidden shrink-0 items-baseline gap-2 font-serif text-gold italic md:flex"
-            >
-              <span className="text-[3.5rem] leading-none tabular-nums">
-                {number}
-              </span>
-              <span className="text-[1.125rem] text-white/60 tabular-nums">
-                / {total}
-              </span>
-            </p>
-          ) : null}
         </div>
       </Container>
       <PageHeroFx scopeId={id} />

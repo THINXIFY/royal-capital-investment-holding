@@ -293,7 +293,7 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
               ) : null}
 
               <div className="space-y-6 md:space-y-8">
-                {doc.sections.map((section, i) => (
+                {doc.sections.map((section) => (
                   // Untransformed anchor with breathing room above the divider, so
                   // contents jumps land exactly below the header; the reveal is inside.
                   <section
@@ -306,14 +306,11 @@ export function LegalPage({ doc }: { doc: LegalDocument }) {
                       <div className="h-px bg-linear-to-r from-gold/70 via-gold/25 to-transparent" />
                       <h2
                         id={`${section.id}-title`}
-                        className="mt-6 flex items-baseline gap-4 font-serif text-[clamp(1.5rem,1.3rem+0.7vw,1.875rem)] leading-tight text-fg"
+                        className="mt-6 font-serif text-[clamp(1.5rem,1.3rem+0.7vw,1.875rem)] leading-tight text-fg"
                       >
-                        <span className="w-8 shrink-0 text-[0.6em] text-accent italic tabular-nums">
-                          {num(i)}
-                        </span>
                         {section.title}
                       </h2>
-                      <div className="mt-5 space-y-5 md:pl-12">
+                      <div className="mt-5 space-y-5">
                         {section.blocks.map((block, j) => (
                           <Fragment key={j}>
                             <Block block={block} />

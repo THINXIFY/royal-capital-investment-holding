@@ -22,7 +22,6 @@ const ID = serviceDetailSectionIds.overview;
 export function ServiceOverview({
   detail,
   image,
-  number,
   name,
 }: {
   detail: ServiceDetail;
@@ -115,9 +114,6 @@ export function ServiceOverview({
                 left ? "right-0 pl-4" : "left-0 pr-4",
               )}
             >
-              <span className="font-serif text-[0.875rem] tracking-normal text-accent normal-case italic tabular-nums">
-                {number}
-              </span>
               {name}
             </figcaption>
           </figure>

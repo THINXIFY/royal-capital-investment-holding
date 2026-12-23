@@ -224,9 +224,6 @@ export function CapabilitiesVenn({
                     >
                       {t.title}
                     </span>
-                    <span className="mt-1.5 block text-[0.625rem] tracking-[0.2em] text-white/55 uppercase tabular-nums">
-                      0{i + 1}
-                    </span>
                   </button>
                 ))}
               </div>
@@ -274,9 +271,6 @@ export function CapabilitiesVenn({
                     exit={{ opacity: 0, y: -6, transition: { duration: 0.2 } }}
                   >
                     <p className="font-serif text-[1.75rem] leading-tight text-white">
-                      <span className="mr-3 text-[1rem] text-gold italic tabular-nums">
-                        0{active + 1}
-                      </span>
                       {current.title}
                     </p>
                     <p className="mt-3 text-body text-white/90">

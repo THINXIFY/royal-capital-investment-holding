@@ -22,7 +22,6 @@ const ID = investmentsSectionIds.perspective;
 function Frame({
   image,
   caption,
-  index,
   sizes,
   dir,
   delay,
@@ -71,9 +70,7 @@ function Frame({
         </div>
       </div>
       <figcaption className="absolute bottom-0 left-0 flex items-center gap-2.5 bg-pearl pt-2.5 pr-4 text-micro tracking-micro font-medium text-fg uppercase">
-        <span className="font-serif text-[0.875rem] tracking-normal text-accent normal-case italic">
-          {index}
-        </span>
+        <span aria-hidden="true" className="h-px w-5 bg-gold" />
         {caption}
       </figcaption>
     </figure>
@@ -166,9 +163,7 @@ export function InvestmentPerspective() {
               key={f.number}
               className="grid grid-cols-[2.75rem_1fr] gap-x-3 border-t border-line py-6 first:border-t-0 md:border-t-0 md:px-7 md:first:pl-0 md:last:pr-0"
             >
-              <span className="pt-0.5 font-serif text-[0.9375rem] text-accent italic tabular-nums">
-                {f.number}
-              </span>
+              <span aria-hidden="true" className="mt-3 h-px w-6 bg-gold" />
               <div>
                 <h3 className="font-serif text-[1.1875rem] leading-snug text-fg">
                   {f.title}

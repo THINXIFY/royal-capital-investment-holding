@@ -18,7 +18,6 @@ const ROMAN = ["i", "ii", "iii"] as const;
  * into a slow zoom. The detail link renders only once the route exists.
  */
 export function ServicePanel({
-  number,
   name,
   subtitle,
   description,
@@ -68,16 +67,6 @@ export function ServicePanel({
             open && "scale-[1.08] group-hover/panel:scale-[1.08]",
           )}
         />
-        {/* Number cut into the outer top corner. */}
-        <span
-          className={cn(
-            "absolute top-0 py-2 font-serif text-[0.9375rem] italic tabular-nums",
-            imageRight ? "right-0 pl-3.5" : "left-0 pr-3.5",
-            navy ? "bg-navy text-gold" : "bg-porcelain text-accent",
-          )}
-        >
-          {number}
-        </span>
       </div>
 
       <div

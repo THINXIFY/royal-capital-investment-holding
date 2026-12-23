@@ -199,7 +199,10 @@ export function PartnerProcess({
               aria-hidden="true"
               className="ml-2 font-serif text-[0.9375rem] text-accent italic tabular-nums"
             >
-              {current.number} <span className="text-fg-muted">/ 0{N}</span>
+              {current.number}{" "}
+              <span className="text-fg-muted">
+                / {String(N).padStart(2, "0")}
+              </span>
             </span>
           </div>
         </div>

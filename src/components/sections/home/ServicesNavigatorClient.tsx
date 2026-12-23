@@ -100,17 +100,9 @@ export function ServicesNavigatorClient({
                   className="group/row flex w-full items-baseline gap-5 py-5 pr-4 pl-5 text-left md:gap-6 md:pl-6"
                 >
                   <span
-                    className={cn(
-                      "w-6 shrink-0 font-serif italic tabular-nums transition-[color,font-size] duration-300",
-                      open
-                        ? "text-[1rem] text-accent"
-                        : highlighted
-                          ? "text-[0.875rem] text-accent"
-                          : "text-[0.875rem] text-fg-muted",
-                    )}
-                  >
-                    {item.number}
-                  </span>
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rotate-45 bg-gold self-center"
+                  />
                   <span
                     className={cn(
                       "flex-1 font-serif text-[1.1875rem] leading-snug transition-colors duration-300 md:text-[1.375rem]",
@@ -221,9 +213,6 @@ export function ServicesNavigatorClient({
                 className="motion-safe:animate-[panel-in_0.5s_var(--ease-editorial)_both]"
               >
                 <p className="flex items-baseline gap-3">
-                  <span className="font-serif text-[1.75rem] leading-none text-accent italic">
-                    {items[shown]?.number}
-                  </span>
                   <span className="h-px flex-1 translate-y-[-0.3rem] bg-gold/40" />
                 </p>
                 <p className="mt-3 font-serif text-[1.25rem] leading-snug text-fg">

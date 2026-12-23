@@ -93,7 +93,7 @@ export function CorporateInformation() {
           {/* Register */}
           <div className="border-t border-line pb-2 lg:border-t-0 lg:border-l lg:pl-12">
             <dl data-fx="stagger">
-              {fields.map((f, i) => (
+              {fields.map((f) => (
                 <div
                   key={f.label}
                   className="grid gap-1 border-b border-line py-5 sm:grid-cols-[15rem_1fr] sm:gap-6 lg:py-6"
@@ -101,10 +101,8 @@ export function CorporateInformation() {
                   <dt className="flex items-baseline gap-4 text-[0.6875rem] font-medium tracking-[0.16em] text-fg-muted uppercase sm:pt-1.5">
                     <span
                       aria-hidden="true"
-                      className="w-6 font-serif text-[0.8125rem] tracking-normal text-accent normal-case italic tabular-nums"
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                      className="size-1.5 shrink-0 rotate-45 bg-gold"
+                    />
                     {f.label}
                   </dt>
                   <dd className="font-serif text-[1.25rem] leading-snug text-fg">

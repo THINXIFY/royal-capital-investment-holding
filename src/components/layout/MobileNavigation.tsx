@@ -155,7 +155,7 @@ export function MobileNavigation({
                     animate="visible"
                     className="md:max-w-[36rem]"
                   >
-                    {items.map((item, i) => (
+                    {items.map((item) => (
                       <m.li
                         key={item.label}
                         variants={entry}
@@ -164,7 +164,6 @@ export function MobileNavigation({
                         {item.children?.length ? (
                           <MobileGroup
                             item={item}
-                            index={i + 1}
                             active={isNavItemActive(
                               item,
                               pathname,
@@ -176,7 +175,6 @@ export function MobileNavigation({
                         ) : (
                           <MobileEntry
                             item={item}
-                            index={i + 1}
                             active={isNavItemActive(
                               item,
                               pathname,
@@ -213,13 +211,11 @@ export function MobileNavigation({
 
 const rowText = "font-serif text-[1.625rem] leading-tight sm:text-[1.875rem]";
 
-function Index({ value }: { value: number }) {
+/** Row marker: a small gold diamond in the column the row index once used. */
+function Index() {
   return (
-    <span
-      aria-hidden="true"
-      className="w-9 shrink-0 font-sans text-[0.6875rem] text-accent tabular-nums"
-    >
-      {String(value).padStart(2, "0")}
+    <span aria-hidden="true" className="grid w-9 shrink-0 place-items-start">
+      <span className="size-1.5 rotate-45 bg-gold/80" />
     </span>
   );
 }
@@ -233,12 +229,10 @@ function ActiveMark() {
 
 function MobileEntry({
   item,
-  index,
   active,
   onNavigate,
 }: {
   item: NavItem;
-  index: number;
   active: boolean;
   onNavigate: () => void;
 }) {
@@ -250,7 +244,7 @@ function MobileEntry({
       aria-current={active ? "page" : undefined}
       className="flex min-h-14 items-baseline py-3.5 text-fg"
     >
-      <Index value={index} />
+      <Index />
       <span className={cn(rowText, active && "text-gold italic")}>
         {item.label}
       </span>
@@ -261,13 +255,11 @@ function MobileEntry({
 
 function MobileGroup({
   item,
-  index,
   active,
   pathname,
   onNavigate,
 }: {
   item: NavItem;
-  index: number;
   active: boolean;
   pathname: string;
   onNavigate: () => void;
@@ -294,7 +286,7 @@ function MobileGroup({
         onClick={() => setExpanded((v) => !v)}
         className="flex min-h-14 w-full items-center py-3.5 text-left text-fg"
       >
-        <Index value={index} />
+        <Index />
         <span className={cn(rowText, active && "text-gold italic")}>
           {item.label}
         </span>

@@ -98,15 +98,12 @@ export function EngagementPrinciples() {
                 )}
               >
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "font-serif italic tabular-nums",
-                    feature
-                      ? "text-[3.5rem] leading-none text-gold"
-                      : "text-[1.5rem] leading-none text-accent",
+                    "block rotate-45",
+                    feature ? "size-2.5 bg-gold" : "size-1.5 bg-gold",
                   )}
-                >
-                  {p.number}
-                </span>
+                />
                 <div className={cn(feature ? "mt-10" : "mt-4")}>
                   <h3
                     className={cn(

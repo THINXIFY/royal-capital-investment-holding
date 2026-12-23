@@ -93,9 +93,6 @@ export function BusinessPerspective() {
                           aria-hidden="true"
                           className="absolute top-0 left-0 h-px w-10 bg-gold transition-[width] duration-500 ease-(--ease-editorial) group-hover/card:w-20"
                         />
-                        <p className="font-serif text-[0.875rem] text-accent italic tabular-nums">
-                          {card.number}
-                        </p>
                         <h3 className="mt-2 font-serif text-[1.3125rem] leading-[1.2] text-fg md:text-[1.5rem]">
                           {card.title}
                         </h3>

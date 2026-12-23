@@ -96,9 +96,10 @@ export function WhoWeAre() {
                   key={f.number}
                   className="grid grid-cols-[2.75rem_1fr] gap-x-3 border-t border-line py-5"
                 >
-                  <span className="pt-0.5 font-serif text-[0.9375rem] text-accent italic tabular-nums">
-                    {f.number}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rotate-45 bg-gold mt-2.5"
+                  />
                   <div>
                     <h3 className="font-serif text-[1.1875rem] leading-snug text-fg">
                       {f.title}

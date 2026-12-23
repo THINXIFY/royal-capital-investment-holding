@@ -60,9 +60,6 @@ export function ConsiderationRows({
             />
           ))}
           <figcaption className="absolute bottom-0 left-0 flex items-center gap-2.5 bg-pearl pt-2.5 pr-4 text-micro tracking-micro font-medium text-fg uppercase">
-            <span className="font-serif text-[0.875rem] tracking-normal text-accent normal-case italic tabular-nums">
-              {criteria[shown]?.number}
-            </span>
             {criteria[shown]?.title}
           </figcaption>
         </figure>
@@ -91,9 +88,10 @@ export function ConsiderationRows({
                     onClick={() => toggle(i)}
                     className="group/row flex min-h-[5.5rem] w-full items-center gap-5 py-5 text-left md:gap-8"
                   >
-                    <span className="w-8 shrink-0 font-serif text-[1rem] text-accent italic tabular-nums">
-                      {c.number}
-                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rotate-45 bg-gold"
+                    />
                     <span
                       className={cn(
                         "font-serif text-[clamp(1.5rem,1.2rem+1.1vw,2.25rem)] leading-[1.1] transition-colors duration-300",

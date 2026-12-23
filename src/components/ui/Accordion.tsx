@@ -50,16 +50,6 @@ export function Accordion({
                 onClick={() => setActive(on ? null : i)}
                 className="group/row flex min-h-16 w-full items-center gap-5 py-3.5 text-left"
               >
-                {item.number ? (
-                  <span
-                    className={cn(
-                      "w-7 shrink-0 font-serif text-[0.9375rem] italic tabular-nums transition-colors",
-                      on ? "text-accent" : "text-fg-muted",
-                    )}
-                  >
-                    {item.number}
-                  </span>
-                ) : null}
                 <span
                   className={cn(
                     "font-serif text-[clamp(1.25rem,1.1rem+0.5vw,1.5rem)] leading-tight transition-colors duration-300",
@@ -100,7 +90,6 @@ export function Accordion({
                 <p
                   className={cn(
                     "max-w-[34rem] pr-12 pb-5 text-body text-fg-muted transition-opacity duration-500",
-                    item.number && "pl-12",
                     on ? "opacity-100 delay-100" : "[.js_&]:opacity-0",
                   )}
                 >

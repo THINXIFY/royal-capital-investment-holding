@@ -19,8 +19,6 @@ import {
   partnersSpotlightCopy,
 } from "@/data/partners-page";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 function Label({ children }: { children: React.ReactNode }) {
   return (
     <p
@@ -183,7 +181,10 @@ export function EntrepreneurSpotlight() {
           </div>
           <Heading id={`${ID}-title`} lines={c.title} />
           {isPartnerPreview && (
-            <p className="mx-auto mt-5 max-w-[34rem] text-small text-fg-muted" data-fx="reveal">
+            <p
+              className="mx-auto mt-5 max-w-[34rem] text-small text-fg-muted"
+              data-fx="reveal"
+            >
               Development preview. Proposed profiles are subject to relationship
               confirmation and portrait approval.
             </p>
@@ -204,7 +205,10 @@ export function EntrepreneurSpotlight() {
               />
 
               {e.portrait && (
-                <div data-fx="image" className="relative aspect-[4/5] overflow-hidden bg-obsidian">
+                <div
+                  data-fx="image"
+                  className="relative aspect-[4/5] overflow-hidden bg-obsidian"
+                >
                   <div data-fx-zoom className="absolute inset-0">
                     <Image
                       src={e.portrait.src}
@@ -218,7 +222,9 @@ export function EntrepreneurSpotlight() {
               )}
               <div className="flex flex-1 flex-col p-6 sm:p-8">
                 <div className="border-b border-gold/25 pb-5">
-                  <h3 className="font-serif text-h3 leading-tight text-white">{e.name}</h3>
+                  <h3 className="font-serif text-h3 leading-tight text-white">
+                    {e.name}
+                  </h3>
                   <p className="mt-2 text-small leading-snug font-medium text-gold">
                     {e.focus}
                   </p>
@@ -271,14 +277,11 @@ export function HowWeCollaborate() {
           className="mt-14 block h-px w-full bg-gold/60 lg:mt-20"
         />
         <ol data-fx="stagger" className="grid sm:grid-cols-2 lg:grid-cols-5">
-          {c.principles.map((p, i) => (
+          {c.principles.map((p) => (
             <li
               key={p.title}
               className="group relative border-b border-gold/30 py-9 sm:pr-8 lg:border-b-0 lg:border-l lg:border-gold/40 lg:px-7 lg:py-10 lg:first:border-l-0 lg:first:pl-0"
             >
-              <span className="font-serif text-h4 text-accent-display italic">
-                {pad(i + 1)}
-              </span>
               <h3 className="mt-6 font-serif text-h4 text-fg">{p.title}</h3>
               <span
                 aria-hidden="true"
@@ -361,9 +364,6 @@ export function PartnershipOpportunities() {
                   <span className="flex items-baseline justify-between gap-6">
                     <span className="font-serif text-h4 text-navy transition-colors duration-500 group-hover:text-white group-focus-visible:text-white">
                       {p.title}
-                    </span>
-                    <span className="font-serif text-small text-gold-deep italic transition-colors group-hover:text-gold">
-                      {pad(i + 1)}
                     </span>
                   </span>
                   <span className="mt-4 flex-1 text-small text-slate transition-colors duration-500 group-hover:text-text-on-dark group-focus-visible:text-text-on-dark">

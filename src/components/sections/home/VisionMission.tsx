@@ -127,9 +127,6 @@ export function VisionMission() {
                       className="size-5"
                     />
                   </span>
-                  <span className="font-serif text-h4 text-accent-display italic">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                 </div>
 
                 <div className="mt-10 mb-8">

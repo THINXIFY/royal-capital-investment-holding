@@ -17,7 +17,6 @@ import { SectionIntro } from "../home/SectionIntro";
 
 const ID = sectorDetailSectionIds.related;
 const contactHref = enquiryHref("investment");
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * SD-04 — Related sectors and closing (midnight navy). Two large related-
@@ -95,9 +94,6 @@ export function SectorRelated({
                         aria-hidden="true"
                         className="absolute inset-0 bg-linear-to-t from-navy/50 via-transparent to-transparent"
                       />
-                      <span className="absolute top-0 left-0 bg-navy py-2 pr-3.5 font-serif text-[0.9375rem] text-gold italic tabular-nums">
-                        {pad(s.order)}
-                      </span>
                     </div>
                     <div className="relative -mt-14 mr-[16%] bg-navy pt-5 pr-5">
                       <span

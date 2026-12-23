@@ -132,9 +132,6 @@ export function ServicesExpertise() {
               key={p.number}
               className="flex items-baseline gap-4 border-t border-line py-6 first:border-t-0 md:border-t-0 md:px-7 md:first:pl-0 md:last:pr-0"
             >
-              <span className="font-serif text-[1.75rem] leading-none text-accent italic tabular-nums">
-                {p.number}
-              </span>
               <div>
                 <h3 className="font-serif text-[1.375rem] leading-snug text-fg">
                   {p.title}

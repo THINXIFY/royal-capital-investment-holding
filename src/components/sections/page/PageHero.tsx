@@ -154,9 +154,10 @@ export function PageHero({
                     href={`#${item.id}`}
                     className="group/index inline-flex min-h-11 items-center gap-2.5 text-[0.625rem] font-medium tracking-[0.2em] text-text-on-dark uppercase transition-colors hover:text-white md:text-[0.6875rem]"
                   >
-                    <span className="font-serif text-[0.8125rem] tracking-normal text-gold italic normal-case">
-                      {item.number}
-                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rotate-45 bg-gold/80"
+                    />
                     {item.label}
                   </a>
                 </li>

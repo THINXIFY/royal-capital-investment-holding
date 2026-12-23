@@ -14,7 +14,6 @@ import { SectionIntro } from "../home/SectionIntro";
 
 const ID = serviceDetailSectionIds.related;
 const contactHref = enquiryHref("services");
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * SP-04 — Related services and enquiry (midnight navy). Two landscape
@@ -67,9 +66,6 @@ export function ServiceRelated({
                     aria-hidden="true"
                     className="absolute inset-0 bg-linear-to-t from-navy/55 via-transparent to-transparent"
                   />
-                  <span className="absolute top-0 left-0 bg-navy py-2 pr-3.5 font-serif text-[0.9375rem] text-gold italic tabular-nums">
-                    {pad(s.order)}
-                  </span>
                 </div>
                 <div className="relative -mt-14 mr-[22%] bg-navy pt-5 pr-5">
                   <span

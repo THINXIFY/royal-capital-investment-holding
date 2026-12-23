@@ -103,9 +103,10 @@ export function InternationalPerspective() {
               className="border-t border-line py-6 first:border-t-0 md:border-t-0 md:px-7 md:first:pl-0 md:last:pr-0"
             >
               <p className="flex items-baseline gap-3">
-                <span className="font-serif text-[0.9375rem] text-accent italic tabular-nums">
-                  {pt.number}
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 rotate-45 bg-gold"
+                />
                 <span className="font-serif text-[1.25rem] leading-snug text-fg">
                   {pt.title}
                 </span>

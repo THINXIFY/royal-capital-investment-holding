@@ -219,9 +219,10 @@ export function RegionExplorer({
                   selected ? "text-fg" : "text-fg-muted hover:text-fg",
                 )}
               >
-                <span className="font-serif text-[0.8125rem] text-accent italic tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 rotate-45 bg-gold"
+                />
                 <span className="text-[0.6875rem] font-medium tracking-[0.16em] whitespace-nowrap uppercase lg:text-xs">
                   {r.name}
                 </span>

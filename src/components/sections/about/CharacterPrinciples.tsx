@@ -116,9 +116,10 @@ export function CharacterPrinciples({
                   selected ? "text-fg" : "text-fg-muted hover:text-fg",
                 )}
               >
-                <span className="font-serif text-[0.9375rem] text-accent italic tabular-nums">
-                  {p.number}
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 rotate-45 bg-gold"
+                />
                 <span className="font-serif text-[1.375rem] leading-tight">
                   {p.title}
                 </span>
@@ -153,12 +154,6 @@ export function CharacterPrinciples({
                   }}
                   exit={{ opacity: 0, y: -6, transition: { duration: 0.25 } }}
                 >
-                  <p
-                    aria-hidden="true"
-                    className="font-serif text-[6.5rem] leading-[0.8] tracking-[-0.04em] text-gold/80 italic"
-                  >
-                    {current.number}
-                  </p>
                   <h3 className="mt-8 font-serif text-[clamp(1.875rem,1.4rem+1.2vw,2.5rem)] leading-[1.1] text-fg">
                     {current.title}
                   </h3>
@@ -188,9 +183,10 @@ export function CharacterPrinciples({
                   onClick={() => select(i)}
                   className="flex min-h-16 w-full items-center gap-4 py-4 text-left"
                 >
-                  <span className="font-serif text-[0.875rem] text-accent italic tabular-nums">
-                    {p.number}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rotate-45 bg-gold"
+                  />
                   <span className="font-serif text-[1.25rem] leading-tight text-fg">
                     {p.title}
                   </span>

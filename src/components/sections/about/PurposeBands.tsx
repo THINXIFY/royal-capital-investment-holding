@@ -46,22 +46,8 @@ function Band({
           reverse && "lg:order-last",
         )}
       >
-        <span
-          aria-hidden="true"
-          data-fx="parallax"
-          data-fx-speed="16"
-          data-numeral={panel.numeral}
-          className={cn(
-            "pointer-events-none absolute -bottom-14 font-serif text-[11rem] leading-none italic select-none before:content-[attr(data-numeral)] md:text-[15rem]",
-            reverse ? "left-6" : "right-6",
-            tone === "navy" ? "text-white/[0.06]" : "text-navy/[0.06]",
-          )}
-        />
         <div data-fx="reveal" className="relative max-w-[34rem]">
           <p className="flex items-center gap-4 text-micro tracking-micro font-medium text-accent uppercase">
-            <span className="font-serif text-[1.125rem] tracking-normal normal-case italic">
-              {panel.numeral}
-            </span>
             <span
               aria-hidden="true"
               data-fx="rule"

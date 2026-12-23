@@ -74,9 +74,6 @@ function Detail({ theme, panelId }: { theme: Theme; panelId: string }) {
           exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
         >
           <p className="flex items-baseline gap-4">
-            <span className="font-serif text-[2.25rem] leading-none text-accent italic tabular-nums">
-              {theme.number}
-            </span>
             <span className="font-serif text-[1.625rem] leading-tight text-fg">
               {theme.title}
             </span>
@@ -169,9 +166,10 @@ export function ConnectionsMap({ intro }: { intro: React.ReactNode }) {
                         on ? "w-full" : "w-0",
                       )}
                     />
-                    <span className="w-7 font-serif text-[0.9375rem] text-accent italic tabular-nums">
-                      {t.number}
-                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rotate-45 bg-gold"
+                    />
                     <span
                       className={cn(
                         "font-serif text-[1.25rem] transition-colors",
@@ -340,7 +338,7 @@ export function ConnectionsMap({ intro }: { intro: React.ReactNode }) {
                     >
                       <span
                         className={cn(
-                          "grid size-[3.25rem] place-items-center rounded-full border font-serif text-[1rem] italic tabular-nums transition-colors duration-500",
+                          "grid size-[3.25rem] place-items-center rounded-full border transition-colors duration-500",
                           on
                             ? "border-navy bg-navy text-gold"
                             : linked
@@ -348,7 +346,10 @@ export function ConnectionsMap({ intro }: { intro: React.ReactNode }) {
                               : "border-navy/20 bg-porcelain text-fg-muted group-hover/node:border-gold",
                         )}
                       >
-                        {t.number}
+                        <span
+                          aria-hidden="true"
+                          className="size-2 rotate-45 bg-current"
+                        />
                       </span>
                       <span
                         className={cn(

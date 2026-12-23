@@ -80,7 +80,7 @@ function Points({
           : "grid border-b border-line sm:grid-cols-3",
       )}
     >
-      {chapter.points.map((p, i) => (
+      {chapter.points.map((p) => (
         <li
           key={p}
           className={cn(
@@ -90,9 +90,6 @@ function Points({
               : "border-line py-3 text-[1.0625rem] sm:pr-3",
           )}
         >
-          <span className="text-[0.75rem] text-accent italic tabular-nums">
-            {String(i + 1).padStart(2, "0")}
-          </span>
           {p}
         </li>
       ))}

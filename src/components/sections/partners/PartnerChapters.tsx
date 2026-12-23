@@ -27,9 +27,6 @@ function Head({ chapter, id }: { chapter: Chapter; id: string }) {
         data-j="reveal"
         className="flex items-center gap-3 text-micro tracking-micro font-medium text-accent uppercase"
       >
-        <span className="font-serif text-[0.9375rem] tracking-normal normal-case italic tabular-nums">
-          {chapter.number}
-        </span>
         <span aria-hidden="true" className="h-px w-8 bg-current opacity-70" />
         {chapter.category}
       </p>

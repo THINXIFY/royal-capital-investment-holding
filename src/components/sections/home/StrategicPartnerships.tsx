@@ -112,14 +112,11 @@ export function StrategicPartnerships() {
           data-fx="stagger"
           className="mt-14 grid grid-cols-2 border-y border-line sm:mt-16 lg:mt-28 lg:grid-cols-4"
         >
-          {partnershipPrinciples.map((p, i) => (
+          {partnershipPrinciples.map((p) => (
             <li
               key={p.title}
               className="relative border-line px-4 py-6 odd:border-r sm:px-6 lg:border-r lg:py-7 lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0"
             >
-              <span className="font-serif text-[0.8125rem] text-accent italic tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <h3 className="mt-3 font-serif text-[1.0625rem] leading-snug text-fg sm:text-[1.1875rem]">
                 {p.title}
               </h3>

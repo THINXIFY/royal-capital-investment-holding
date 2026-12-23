@@ -31,9 +31,10 @@ function PrincipleCard({
         className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-500 ease-(--ease-editorial) group-hover/principle:scale-x-100"
       />
       <div className="flex items-center gap-4">
-        <span className="min-w-[2.25rem] font-serif text-[1.25rem] leading-none text-accent italic">
-          {p.numeral}.
-        </span>
+        <span
+          aria-hidden="true"
+          className="size-1.5 shrink-0 rotate-45 bg-gold"
+        />
         <span aria-hidden="true" className="h-px flex-1 bg-line" />
       </div>
       <h3 className="mt-4 font-serif text-[1.125rem] leading-snug text-fg md:text-[1.25rem]">

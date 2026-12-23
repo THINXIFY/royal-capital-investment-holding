@@ -15,7 +15,6 @@ import { SectorGallery } from "./SectorGallery";
 import { SectionIntro } from "./SectionIntro";
 
 const ID = homeSectionIds.investments;
-const TOTAL = String(investmentSectors.length).padStart(2, "0");
 type Sector = (typeof investmentSectors)[number];
 
 /**
@@ -66,10 +65,6 @@ function SectorCard({ sector }: { sector: Sector }) {
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-t from-obsidian/55 via-transparent to-obsidian/10"
         />
-        <span className="absolute top-0 left-0 bg-obsidian py-2.5 pr-4 font-serif text-[0.9375rem] text-gold italic tabular-nums">
-          {String(sector.order).padStart(2, "0")}
-          <span className="text-white/55"> / {TOTAL}</span>
-        </span>
       </div>
       {/* Caption notch: overlaps the photograph from below-left. */}
       <div className="relative z-10 -mt-[4.5rem] mr-[14%] bg-obsidian pt-6 pr-6">

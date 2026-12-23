@@ -11,8 +11,6 @@ interface FocusItem {
   body: string;
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /**
  * SD-03 areas of interest.
  * lg+: four photographic panels side by side; the selected one widens
@@ -96,13 +94,9 @@ export function FocusPanels({
                   )}
                 >
                   <span
-                    className={cn(
-                      "w-7 shrink-0 font-serif text-[0.9375rem] italic tabular-nums lg:w-auto",
-                      on ? "text-accent" : "text-accent lg:text-gold",
-                    )}
-                  >
-                    {pad(i + 1)}
-                  </span>
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rotate-45 bg-gold self-center"
+                  />
                   <span
                     className={cn(
                       "font-serif text-[1.375rem] leading-[1.15] transition-colors duration-300",

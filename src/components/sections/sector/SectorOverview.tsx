@@ -24,7 +24,6 @@ const ID = sectorDetailSectionIds.overview;
 export function SectorOverview({
   detail,
   image,
-  number,
   name,
 }: {
   detail: SectorDetail;
@@ -94,9 +93,6 @@ export function SectorOverview({
                 left ? "right-0 pl-4" : "left-0 pr-4",
               )}
             >
-              <span className="font-serif text-[0.875rem] tracking-normal text-accent normal-case italic tabular-nums">
-                {number}
-              </span>
               {name}
             </figcaption>
           </figure>
@@ -140,15 +136,16 @@ export function SectorOverview({
               In this sector
             </p>
             <ol data-fx="stagger" className="mt-4 border-b border-line">
-              {detail.focus.map((f, i) => (
+              {detail.focus.map((f) => (
                 <li key={f.title} className="border-t border-line">
                   <a
                     href={`#${sectorDetailSectionIds.focus}`}
                     className="group/idx flex min-h-12 items-baseline gap-3 py-3 font-serif text-[1.0625rem] leading-snug text-fg transition-colors hover:text-accent"
                   >
-                    <span className="text-[0.8125rem] text-accent italic tabular-nums">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="size-1.5 shrink-0 rotate-45 bg-gold"
+                    />
                     {f.title}
                   </a>
                 </li>

@@ -58,9 +58,10 @@ export function ExpertiseRows({
                   onClick={() => setActive(i)}
                   className="group/row flex min-h-[4.5rem] w-full items-center gap-5 py-4 text-left md:gap-6"
                 >
-                  <span className="w-7 shrink-0 font-serif text-[1rem] text-accent italic tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rotate-45 bg-gold"
+                  />
                   <span
                     className={cn(
                       "font-serif text-[clamp(1.3125rem,1.15rem+0.6vw,1.75rem)] leading-[1.2] transition-colors duration-300",
@@ -148,9 +149,6 @@ export function ExpertiseRows({
             />
           ))}
           <figcaption className="absolute right-0 bottom-0 flex items-center gap-2.5 bg-porcelain pt-2.5 pl-4 text-micro tracking-micro font-medium text-fg uppercase">
-            <span className="font-serif text-[0.875rem] tracking-normal text-accent normal-case italic tabular-nums">
-              {String(active + 1).padStart(2, "0")}
-            </span>
             {items[active]?.title}
           </figcaption>
         </div>

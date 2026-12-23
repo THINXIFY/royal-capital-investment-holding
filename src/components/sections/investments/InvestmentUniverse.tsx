@@ -17,7 +17,6 @@ import { GroupSwipe } from "./GroupSwipe";
 
 const ID = investmentsSectionIds.universe;
 const pad = (n: number) => String(n).padStart(2, "0");
-const TOTAL = pad(investmentSectors.length);
 
 type Sector = (typeof investmentSectors)[number];
 
@@ -59,7 +58,6 @@ function CardShell({
 
 function SectorCard({
   sector,
-  index,
   wide,
 }: {
   sector: Sector;
@@ -94,11 +92,6 @@ function SectorCard({
           aria-hidden="true"
           className="absolute inset-0 bg-linear-to-t from-obsidian/45 via-transparent to-transparent"
         />
-        {/* Number cut into the top-left corner. */}
-        <span className="absolute top-0 left-0 bg-obsidian py-2 pr-3.5 font-serif text-[0.9375rem] text-gold italic tabular-nums">
-          {pad(index)}
-          <span className="text-white/75"> / {TOTAL}</span>
-        </span>
       </div>
       {/* Caption below the photograph; a short notch steps into its lower edge. */}
       <div className="relative -mt-6 mr-[18%] bg-obsidian pt-5 pr-5">
@@ -150,11 +143,12 @@ export function InvestmentUniverse() {
           {groups.map((g) => (
             <li
               key={g.slug}
-              className="flex items-baseline gap-3 border-white/12 py-5 pr-4 odd:border-r lg:border-r lg:pl-6 lg:first:pl-0 lg:last:border-r-0 [&:nth-child(even)]:pl-4 lg:[&:nth-child(even)]:pl-6"
+              className="flex items-center gap-3 border-white/12 py-5 pr-4 odd:border-r lg:border-r lg:pl-6 lg:first:pl-0 lg:last:border-r-0 [&:nth-child(even)]:pl-4 lg:[&:nth-child(even)]:pl-6"
             >
-              <span className="font-serif text-[1.75rem] leading-none text-gold italic tabular-nums">
-                {pad(g.sectors.length)}
-              </span>
+              <span
+                aria-hidden="true"
+                className="size-1.5 shrink-0 rotate-45 bg-gold"
+              />
               <a
                 href={`#${ID}-${g.slug}`}
                 className="text-[0.6875rem] font-medium tracking-[0.16em] text-white uppercase transition-colors hover:text-gold"
@@ -176,9 +170,6 @@ export function InvestmentUniverse() {
                 className="grid scroll-mt-[calc(var(--header-h)+1.5rem)] gap-6 border-b border-white/12 py-10 last:border-b-0 md:gap-8 md:py-14 lg:grid-cols-12 lg:gap-(--grid-gap)"
               >
                 <header data-fx="reveal" className="lg:col-span-3">
-                  <p className="font-serif text-[2.25rem] leading-none text-gold italic tabular-nums md:text-[2.75rem]">
-                    {g.number}
-                  </p>
                   <h3
                     id={`${ID}-${g.slug}-title`}
                     className="mt-4 font-serif md:mt-5 text-[1.75rem] leading-[1.15] text-white"
